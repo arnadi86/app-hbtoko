@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "hitung-barang-v1.0.19";
+const CACHE_NAME = "hitung-barang-v1.0.20";
 const CACHE_BACKUP = "hb-toko-backup";
 
 const FILES_TO_CACHE = [
@@ -37,12 +36,20 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys => {
+  return Promise.all(
+    keys
+    .filter(key => key !== CACHE_NAME)
+    .map(key => caches.delete(key))
+  );
+})
+/*
+    caches.keys().then(keys => {
       return Promise.all(
         keys
           .filter(key => key !== CACHE_NAME)
           .map(key => caches.delete(key))
       );
-    })
+    })*/
   );
 
   self.clients.claim();
@@ -58,6 +65,81 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
 
   // Menangani file backup yang dibagikan ke HB Toko
+  if (
+    event.request.method === "POST" &&
+    url.searchParams.has("terimaBackup")
+  ) {
+    
+    event.respondWith(
+      (async () => {
+        
+        try {
+          
+          const formData = await event.request.formData();
+          
+          const file = formData.get("file");
+          
+          if (!file || !file.name) {
+            throw new Error("File tidak ditemukan!");
+          }
+          
+          // Periksa ekstensi file
+          const namaFile = file.name.toLowerCase();
+          /*
+          if (
+            !namaFile.endsWith(".txt") &&
+            !namaFile.endsWith(".json")
+          ) {
+            throw new Error("Format file tidak didukung!");
+          }*/
+          
+          // Simpan file sementara di Cache Storage
+          const cache = await caches.open(CACHE_BACKUP);
+          
+          const alamatFile = new URL(
+            "./file-backup-masuk",
+            self.registration.scope
+          );
+          
+          await cache.put(
+            alamatFile,
+            new Response(file, {
+              headers: {
+                "Content-Type": file.type || "text/plain",
+                "X-File-Name": file.name
+              }
+            })
+          );
+          
+          // Arahkan ke halaman HB Toko
+          const alamatHalaman = new URL(
+            "./index.html?backupMasuk=1",
+            self.registration.scope
+          );
+          
+          return Response.redirect(alamatHalaman.href, 303);
+          
+        } catch (error) {
+          
+          console.error("Gagal menerima backup:", error);
+          
+          return Response.redirect(
+            new URL(
+              "./index.html?backupGagal=1",
+              self.registration.scope
+            ).href,
+            303
+          );
+          
+        }
+        
+      })()
+    );
+    
+    return;
+  }
+  
+  /*
   if (
     event.request.method === "POST" &&
     url.searchParams.has("terimaBackup")
@@ -108,7 +190,7 @@ self.addEventListener("fetch", event => {
 
     return;
   }
-
+*/
   // Permintaan selain GET tidak ditangani
   if (event.request.method !== "GET") return;
 
