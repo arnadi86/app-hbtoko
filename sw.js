@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "hitung-barang-v1.0.18";
+const CACHE_NAME = "hitung-barang-v1.0.19";
 const CACHE_BACKUP = "hb-toko-backup";
 
 const FILES_TO_CACHE = [
@@ -13,7 +13,13 @@ const FILES_TO_CACHE = [
   "./icons/icon-48.png",
   "./icons/icon-96.png",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./fonts/css/all.min.css",
+  "./fonts/webfonts/fa-brands-400.woff2",
+  "./fonts/webfonts/fa-regular-400.woff2",
+  "./fonts/webfonts/fa-solid-900.woff2",
+  "./fonts/webfonts/fa-v4compatibility.woff2",
+  "./images/panduan/tampilan-aplikasi.jpg"
 ];
 
 // Memasang Service Worker dan menyimpan file aplikasi
