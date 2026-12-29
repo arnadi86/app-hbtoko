@@ -70,7 +70,6 @@ async function tambahProduk(data) {
 }
 
 // ambil semua produk
-// kode baru
 async function ambilSemuaProduk() {
 
   // Pastikan database sudah dibuka
@@ -101,47 +100,6 @@ async function ambilSemuaProduk() {
 
 }
 
-// modal alert
-function modalAlert(teksJudul, teksPesan, teksTombol) {
-  const modal = document.createElement("div");
-  const box = document.createElement("div");
-  const row1 = document.createElement("div");
-  const row2 = document.createElement("div");
-  const row3 = document.createElement("div");
-  const judul = document.createElement("h3");
-  const pesan = document.createElement("p");
-  const tombol = document.createElement("button");
-
-  modal.classList.add("modal", "show", "max-top");
-  box.classList.add("box");
-  row1.classList.add("row");
-  row2.classList.add("row");
-  row3.classList.add("row", "center", "mt-20");
-  tombol.classList.add("close");
-  
-  judul.textContent = teksJudul;
-  pesan.textContent = teksPesan;
-  tombol.textContent = teksTombol;
-
-  row1.appendChild(judul);
-  row2.appendChild(pesan);
-  row3.appendChild(tombol);
-  box.appendChild(row1);
-  box.appendChild(row2);
-  box.appendChild(row3);
-  modal.appendChild(box);
-  document.body.appendChild(modal);
-  
-  tombol.addEventListener("mousedown", () => {
-    kolomSebelumnya = document.activeElement;
-  });
-
-  tombol.addEventListener("click", () => {
-    modal.remove();
-    kolomSebelumnya?.focus();
-  });
-}
-
 const tabelRincian = document.querySelector("#tabelRincian");
 const menuHitung = document.querySelector('[data-menu="hitung"]');
 const menuLihatBackup = document.querySelector('[data-menu="lihatBackup"]');
@@ -149,6 +107,7 @@ const menuBackup = document.querySelector('[data-menu="backup"]');
 const menuKirimLaporan = document.querySelector('[data-menu="kirimLaporan"]');
 const menuBantuan = document.querySelector('[data-menu="bantuan"]');
 const menuDukungan = document.querySelector('[data-menu="dukungan"]');
+const menuPengaturan = document.querySelector('[data-menu="pengaturan"]');
 const menuPanduan = document.querySelector('[data-menu="panduan"]');
 const menuDokumentasi = document.querySelector('[data-menu="dokumentasi"]');
 const menuTentang = document.querySelector('[data-menu="tentang"]');
@@ -158,8 +117,19 @@ const menuLaporkan = document.querySelector('[data-menu="laporkan"]');
 const dukunganRincian = document.querySelector("#dukunganRincian");
 const starting = document.querySelector("#starting");
 
+menuPengaturan.addEventListener("click", () => {
+  dropdownMenu.classList.remove("show");
+  
+  alertCustom({
+    judul: "Pengaturan Belum Aktif",
+    pesan: "Pengaturan belum aktif untuk sementara masih dalam pengembangan.",
+    tombolLanjut: "Tutup"
+  });
+});
+
 // tampilkan produk
 let produkTerbaruId = null;
+
 async function tampilkanProduk() {
 
   const data = await ambilSemuaProduk();
@@ -354,22 +324,6 @@ async function editProduk(id) {
   ukuran.value = produk.ukuran;
 }
 
-/*
-// hapus produk
-let idProdukHapus = null;
-
-const modalHapus = document.querySelector("#modalHapus");
-
-const batalHapus = document.querySelector("#batalHapus");
-
-const konfirmasiHapus = document.querySelector("#konfirmasiHapus");
-
-// batal hapus produk
-batalHapus.addEventListener("click", () => {
-  tutupModalHapus();
-});
-*/
-
 // buka modal hapus produk
 async function bukaModalHapus(id) {
   
@@ -408,39 +362,6 @@ async function bukaModalHapus(id) {
     });
   }
 }
-
-/*
-// tutup modal hapus
-function tutupModalHapus() {
-  modalHapus.classList.remove("show", "max-top");
-  idProdukHapus = null;
-}
-*/
-
-/*
-// konfirmasi hapus produk
-konfirmasiHapus.addEventListener("click", async () => {
-
-  if (idProdukHapus === null) return;
-
-  const id = idProdukHapus;
-
-  try {
-    await hapusProdukDB(id);
-
-    tutupModalHapus();
-
-    await tampilkanProduk();
-    await hitungTotalBeras();
-    await tampilkanRincian();
-
-  } catch (error) {
-    console.error(error);
-    modalAlert("Gagal", "Produk yang dipilih gagal dihapus!", "Coba lagi");
-  }
-
-});
-*/
 
 // hapus produk
 async function hapusProdukDB(id) {
@@ -539,7 +460,7 @@ btnOpen.addEventListener("click", () => {
   let kemasanProduk = localStorage.getItem("kemasanProduk");
 
   if (ukuranProduk || !kemasanProduk) {
-    kemasan.value = kemasanProduk;// formatStok(kemasanProduk);
+    kemasan.value = kemasanProduk;
     ukuran.value = ukuranProduk ? ukuranProduk : "0";
   } else {
     kemasan.value = formatStok(3000);
@@ -836,12 +757,14 @@ save.addEventListener("click", async () => {
     closeModal();
     clearModal();
     
-    await alertCustom({
-      judul: "Berhasil",
-      pesan: idProdukEdit ? "Data produk berhasil diperbarui" : "Data produk berhasil disimpan",
-      tipe: "success",
-      tombolLanjut: "Oke"
-    });
+    if (idProdukEdit) {
+      await alertCustom({
+        judul: "Berhasil",
+        pesan:"Data produk berhasil diperbarui",
+        tipe: "success",
+        tombolLanjut: "Oke"
+      });
+    }
 
     idProdukEdit = null;
 
@@ -851,6 +774,7 @@ save.addEventListener("click", async () => {
 
   } catch (error) {
     console.error(error);
+    
     alertCustom({
       judul: "Proses Gagal",
       pesan: "Data produk gagal disimpan!",
@@ -1118,7 +1042,7 @@ async function tampilkanRincian() {
 
 // proses edit & hapus rincian
 let idRincianEdit = null;
-let idRincianHapus = null;
+//let idRincianHapus = null;
 
 // ambil rinciam berdasarkan id
 async function ambilRincianById(id) {
@@ -1231,12 +1155,8 @@ document.querySelector("#simpanRincian")
     }
 });
 
-// membuka konfirmasi hapus rincian
-const modalHapusRincian = document.querySelector("#modalHapusRincian");
-
 async function hapusRincian(id) {
-  //idRincianHapus = id;
-  //modalHapusRincian.classList.add("show", "max-top");
+  
   try {
 
     const konfirmasi = await alertCustom({
@@ -1273,14 +1193,6 @@ async function hapusRincian(id) {
   }
 }
 
-/*
-// tombol batal & hapus rincian
-document.querySelector("#batalHapusRincian").addEventListener("click", () => {
-  modalHapusRincian.classList.remove("show", "max-top");
-  idRincianHapus = null;
-});
-*/
-
 // hapus rincian
 async function hapusRincianDB(id) {
   const transaksi = db.transaction("rincian", "readwrite");
@@ -1291,30 +1203,6 @@ async function hapusRincianDB(id) {
     transaksi.onabort = () => reject(transaksi.error);
   });
 }
-
-/*
-// tombol konfirmasi hapus rincian
-document.querySelector("#konfirmasiHapusRincian")
-  .addEventListener("click", async () => {
-
-    if (idRincianHapus === null) return;
-
-    try {
-      await hapusRincianDB(idRincianHapus);
-
-      modalHapusRincian.classList.remove("show", "maxt-top");
-
-      idRincianHapus = null;
-
-      await tampilkanRincian();
-
-    } catch (error) {
-      console.error(error);
-      modalAlert("Gagal", "Gagal menghapus rincian!", "Coba lagi");
-    }
-});
-// batas bagian rincian
-*/
 
 // format teks
 function formatTeks(teks) {
@@ -1394,34 +1282,45 @@ async function init() {
 }
 init();
 
-// hitung ulang atau backup data
-const modalHitungUlang = document.querySelector("#modalHitungUlang");
-const modalBackupData = document.querySelector("#modalBackupData");
 document.querySelector("#btnHitungUlang").addEventListener("click", () => {
-  modalHitungUlang.classList.add("show", "max-top");
+  konfirmasiHitungUlang();
 });
+
 document.querySelector("#btnBackupData").addEventListener("click", () => {
-  modalBackupData.classList.add("show", "max-top");
+  konfirmasiBackupData();
 });
 
-document.querySelector("#batalHitungUlang").addEventListener("click", () => {
-  modalHitungUlang.classList.remove("show", "max-top");
-});
-document.querySelector("#batalBackupData").addEventListener("click", () => {
-  modalBackupData.classList.remove("show", "max-top");
-});
-
-document.querySelector("#konfirmasiHitungUlang").addEventListener("click", () => {
+async function konfirmasiHitungUlang() {
+  const  oke = await alertCustom({
+    judul: "Konfirmasi Hitung Ulang",
+    pesan: "Tindakan ini akan menghapus seluruh data saat ini untuk memulai hitung ulang dari awal!",
+    tipe: "warning",
+    jumlahTombol: 2,
+    tombolLanjut: "Hitung Ulang"
+  });
+  
+  if (!oke) return;
+  
   hitungUlang();
-  modalHitungUlang.classList.remove("show", "max-top");
-});
-document.querySelector("#konfirmasiBackupData").addEventListener("click", () => {
+  
+}
+
+async function konfirmasiBackupData() {
+  const oke = await alertCustom({
+    judul: "Konfimasi Backup Data",
+    pesan: "Tindakan ini akan membackup data saat ini, dan akan disimpan sebagai file <strong>.json</strong> otomatis biasanya di folder <strong>Download</strong>, dapat dibuka kembali kapan saja!",
+    tipe: "question",
+    jumlahTombol: 2,
+    tombolBatal: "Nanti",
+    tombolLanjut: "Backup Data"
+  });
+  
+  if (!oke) return;
+  
   buatBackup();
-  modalBackupData.classList.remove("show", "max-top");
-});
+}
 
 // hitung ulang
-// kode baru
 async function hitungUlang() {
   await resetProduk();
   await resetRincian();
@@ -1515,7 +1414,8 @@ async function buatBackup() {
     if (!tanggalPenghitungan) {
       alertCustom({
         judul: "Perhatian",
-        pesan: "Tanggal penghitungan belum tersedia, coba lagi atau klik tombol hitung ulang!"
+        pesan: "Tanggal penghitungan belum tersedia, coba lagi atau klik tombol hitung ulang!",
+        tipe: "warning"
       });
       return;
     }
@@ -1523,6 +1423,19 @@ async function buatBackup() {
     // Ambil data dari IndexedDB
     const produk = await ambilSemuaProduk();
     const rincian = await ambilSemuaRincian();
+    
+    if (produk.length === 0) {
+    
+      alertCustom({
+        judul: "Data kosong!",
+        pesan: "Tidak ada data yang tersedia untuk diproses lebih lanjut!",
+        tipe: "warning",
+        tombolLanjut: "Tutup"
+      });
+      
+      return;
+    
+    }
 
     // Tanggal backup (waktu sekarang)
     const sekarang = new Date();
@@ -1704,23 +1617,11 @@ async function bagikanDataHitungan() {
 
 menuHitung.addEventListener("click", () => {
   dropdownMenu.classList.remove("show");
-  modalHitungUlang.classList.add("show", "max-top");
+  //modalHitungUlang.classList.add("show", "max-top");
 });
 
 menuBackup.addEventListener("click", async () => {
-  dropdownMenu.classList.remove("show");
-  const produk = await ambilSemuaProduk();
-  
-  if (produk.length === 0) {
-    alertCustom({
-      judul: "Data kosong!",
-      pesan: "Tidak ada data yang tersedia untuk diproses lebih lanjut!",
-      tombolLanjut: "Tutup"
-    });
-    
-  } else {
-    modalBackupData.classList.add("show", "max-top");
-  }
+  await konfirmasiBackupData();
 });
 
 // MEMBACA FILE BACKUP
@@ -2332,7 +2233,6 @@ window.addEventListener("load", () => {
   }, 500);
 });
 
-// kode baru
 // Mendeteksi apakah aplikasi dibuka melalui Acode
 const modePengembangan =
   location.hostname === "localhost" ||
@@ -3157,10 +3057,6 @@ function tampilkanDokumentasi() {
   });
 }
 
-
-
-
-
 async function periksaBackupMasuk() {
   
   dataBackupAktif = null;
@@ -3262,18 +3158,18 @@ async function periksaBackupMasuk() {
 
     console.error(error);
 
-    modalAlert(
-      "Gagal",
-      "File backup tidak valid atau tidak dapat ditampilkan!",
-      "Tutup"
-    );
+    alertCustom({
+      judul: "Tidak Valid",
+      pesan: "File backup tidak valid atau tidak dapat ditampilkan!",
+      tipe: "warning",
+      tombolLanjut: "Tutup"
+    });
 
   }
 
 }
 
 periksaBackupMasuk();
-
 
 // ===================================
 // MODAL KALKULATOR
@@ -3285,7 +3181,7 @@ const modalKalkulator = document.getElementById("modalKalkulator");
 
 btnKalkulator.addEventListener("click", function() {
   modalKalkulator.classList.add("aktif");
-  dropdownMenu.classList.remove("aktif");
+  dropdownMenu.classList.remove("show");
 });
 
 btnTutupKalkulator.addEventListener("click", function() {
@@ -3538,7 +3434,7 @@ function alertCustom({
     
     // Atur judul dan pesan
     alertCustomJudul.textContent = judul;
-    alertCustomPesan.textContent = pesan;
+    alertCustomPesan.innerHTML = pesan;
     
     // Atur ikon
     alertCustomIkon.className = "alert-custom-ikon " + tipe;
