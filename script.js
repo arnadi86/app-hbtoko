@@ -1769,7 +1769,7 @@ fileBackup.addEventListener("change", async () => {
       pesan: "Data backup berhasil ditemukan dan dimuat, siap untuk dilihat.",
       tipe: "success",
       jumlahTombol: 2,
-      tombolBatal: "Nanti Saja",
+      tombolBatal: "Tutup",
       tombolLanjut: "Lihat Sekarang"
     });
     
@@ -3162,6 +3162,8 @@ function tampilkanDokumentasi() {
 
 
 async function periksaBackupMasuk() {
+  
+  dataBackupAktif = null;
 
   const params = new URLSearchParams(
     window.location.search
@@ -3209,6 +3211,17 @@ async function periksaBackupMasuk() {
 
     // Simpan data backup sementara
     dataBackupAktif = data;
+    
+    const oke = await alertCustom({
+      judul: "File Backup Ditemukan",
+      pesan: "Data backup berhasil ditemukan dan dimuat, siap untuk dilihat.",
+      tipe: "success",
+      jumlahTombol: 2,
+      tombolBatal: "Tutup",
+      tombolLanjut: "Lihat Sekarang"
+    });
+    
+    if (!oke) return;
 
     // Tampilkan produk dan rincian
     tampilkanProdukBackup(dataBackupAktif);
@@ -3241,15 +3254,6 @@ async function periksaBackupMasuk() {
       "",
       window.location.pathname
     );
-
-    alertCustom({
-      judul: "Berhasil",
-      pesan: "Backup berhasil diterima dan siap untuk dilihat!",
-      jumlahTombol: 2,
-      tombolLanjut: "Lihat sekarang"
-    });
-    
-    //if (!oke) return;
 
     // Hapus file sementara setelah berhasil ditampilkan
     await cache.delete(alamatFile);
