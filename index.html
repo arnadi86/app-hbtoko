@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#1688c9">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>HBToko - Hitung Barang</title>
+  <meta name="description" content="HBToko - Aplikasi penghitungan stok barang dan keuangan toko. Praktis, mudah, dan tersimpan di perangkat Anda.">
+  <link rel="icon" type="image/png" sizes="48x48" href="./icons/icon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HBToko - Hitung Barang">
+  <meta property="og:description" content="HBToko - Aplikasi penghitungan stok barang dan keuangan toko. Praktis, mudah, dan tersimpan di perangkat Anda.">
+  <meta property="og:url" content="https://arnadi86.github.io/hitung-barang/">
+  <meta property="og:image" content="https://arnadi86.github.io/hitung-barang/og-pw-hb-toko.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./fonts/css/all.min.css">
+</head>
+<body>
+  
+  <header class="header">
+    <h1 class="title">
+      <i class="fa-solid fa-calculator"></i>
+      HBToko
+    </h1>
+    <button id="btnPengumuman" type="button">
+      <i class="fa-solid fa-bell"></i>
+      <span id="badgePengumuman"></span>
+    </button>
+    
+    <button id="refresh" type="button">
+      <i class="fa-solid fa-refresh"></i>
+    </button>
+    
+    <button id="btnInstal" type="button">
+      <i class="fa-solid fa-download"></i>
+      Instal
+    </button>
+    
+    <div class="menu-container">
+      <button id="tombolMenu" type="button">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      
+      <div id="dropdownMenu" class="dropdown-menu">
+        <button data-menu="hitung" type="button">
+          <i class="fa-solid fa-undo"></i>
+          Hitung ulang
+        </button>
+        
+        <button data-menu="lihatBackup" type="button">
+          <i class="fa-solid fa-folder-open"></i>
+          Lihat backup
+        </button>
+        
+        <button data-menu="backup" type="button">
+          <i class="fa-solid fa-database"></i>
+          Backup data
+        </button>
+        
+        <button data-menu="bagikanData" type="button">
+          <i class="fa-solid fa-file-export"></i>
+          Bagikan data
+        </button>
+        
+        <button data-menu="kirimLaporan" type="button">
+          <i class="fa-solid fa-paper-plane"></i>
+          Kirim laporan
+        </button>
+        
+        <button data-menu="pengaturan" type="button">
+          <i class="fa-solid fa-gear"></i>
+          Pengaturan
+        </button>
+        
+        <button data-menu="bantuan" type="button">
+          <i class="fa-solid fa-message"></i>
+          Bantuan
+        </button>
+        
+        <button data-menu="panduan" type="button">
+          <i class="fa-solid fa-book-open"></i>
+          Panduan pengguna
+        </button>
+        
+        <button data-menu="dokumentasi" type="button">
+          <i class="fa-solid fa-file-lines"></i>
+          Dokumentasi
+          </button>
+          
+        <button data-menu="laporkan" type="button">
+          <i class="fa-solid fa-bug"></i>
+          Laporkan masalah
+        </button>
+        
+        <button data-menu="dukungan" type="button">
+          <i class="fa-solid fa-gift"></i>
+          Dukungan anda
+        </button>
+        
+        <button data-menu="tentang" type="button">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          Tentang HBToko
+        </button>
+        
+        <button data-menu="bagikan" type="button">
+          <i class="fa-solid fa-share"></i>
+          Bagikan aplikasi
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <div class="wrapper">
+
+    <div class="content">
+      <div id="tables" class="tables"></div>
+    </div>
+
+    <div id="dukunganRincian" class="dukungan">
+      <button type="button">
+        <i class="fa-solid fa-gift"></i>
+        Kirim dukungan anda
+      </button>
+    </div>
+  
+    <div id="tabelRincian" class="rincian">
+      <table>
+        <thead>
+          <tr>
+            <th colspan="3">Rincian keuangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="line">
+            <td>Total Beras</td>
+            <td class="end" id="totalberas">0</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="finishing">
+        <button id="btnHitungUlang" type="button">
+          <i class="fa-solid fa-undo"></i>
+          Hitung ulang
+        </button>
+        <button id="btnBackupData" type="button">
+          <i class="fa-solid fa-database"></i>
+          Backup data
+        </button>
+      </div>
+    </div>
+
+    <div id="starting" class="starting">
+      <h3>Mulai hitung</h3>
+      <img src="./og-pw-hb-toko.png" class="mb-20"/>
+      <p>Mulai hitung barang.
+        <br>
+        Klik (&plus;) dipojok kanan bawah.
+        <br>
+        Data tersimpan di perangkat Anda.
+      </p>
+    </div>
+    
+    <div id="modalProduk" class="modal">
+      <div class="box">
+        <div class="row">
+          <h3>Data produk</h3>
+        </div>
+        <div class="row">
+          <label for="merek">Merek/nama</label>
+          <input type="text" id="merek" enterkeyhint="next">
+        </div>
+        <div class="row">
+          <div class="col">
+            <label for="ukuran">Pilih ukuran</label>
+            <label for="harga">Modal per kg</label>
+          </div>
+          <div class="col">
+            <select id="ukuran" enterkeyhint="next">
+              <option value=""></option>
+              <option value="5 kg">Kemasan 5 kg</option>
+              <option value="10 kg">Kemasan 10 kg</option>
+              <option value="20 kg">Kemasan 20 kg</option>
+              <option value="25 kg">Kemasan 25 kg</option>
+              <option value="50 kg">Beras 50 kg</option>
+              <option value="eceran">Beras eceran</option>
+              <option value="bukaan">Beras bukaan</option>
+              <option value="4 kg">Kemasan 4 kg</option>
+              <option value="8 kg">Kemasan 8 kg</option>
+              <option value="16 kg">Kemasan 16 kg</option>
+              <option value="48 kg">Beras 48 kg</option>
+            </select>
+            <input type="text" id="harga" enterkeyhint="next">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <label for="kemasan">Biaya kemasan</label>
+            <label for="banyak">Banyak/jumlah</label>
+          </div>
+          <div class="col">
+            <input type="text" id="kemasan" enterkeyhint="next">
+            <input type="text" id="banyak" enterkeyhint="next">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col on-off">
+          <label for="autoModal">Otomatis buka/tutup</label>
+          <span id="toggleAuto" data-status="off">
+            <i id="toggleIcon" class="fa-solid fa-toggle-off"></i>
+          </span>
+          </div>
+        </div>
+        <div class="row center mt-20">
+          <button id="close" class="close">
+            Tutup
+          </button>
+          <button id="clear" class="clear">
+            Hapus
+          </button>
+          <button id="save" class="save">
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+      
+    <div id="modalHapus" class="modal">
+      <div class="box">
+        <div class="row">
+          <h3>Konfirmasi Hapus</h3>
+        </div>
+        <div class="row">
+          <p>Apakah yakin ingin menghapus produk ini?</p>
+        </div>
+        <div class="row center mt-20">
+          <button id="batalHapus" class="close">Batal</button>
+          <button id="konfirmasiHapus" class="save">Hapus</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="modalRincian" class="modal">
+      <div class="box">
+        <div class="row">
+          <h3 id="judulRincian">Tambah rincian</h3>
+        </div>
+        <div class="row">
+          <label for="namaRincian">Nama rincian</label>
+          <input type="text" id="namaRincian">
+        </div>
+        <div class="row">
+          <label for="nominalRincian">Nominal rincian</label>
+          <input type="text" id="nominalRincian">
+        </div>
+        <div class="row center mt-20">
+          <button id="batalRincian" class="close">Batal</button>
+          <button id="simpanRincian" class="save">Simpan</button>
+        </div>
+      </div>
+    </div>
+  
+    <div id="modalHapusRincian" class="modal">
+      <div class="box">
+        <div class="row">
+          <h3>Konfirmasi Hapus</h3>
+        </div>
+        <div class="row">
+          <p>Apakah yakin ingin menghapus rincian ini?</p>
+        </div>
+        <div class="row center mt-20">
+          <button id="batalHapusRincian" class="close">Batal</button>
+          <button id="konfirmasiHapusRincian" class="save">Hapus</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="modalHitungUlang" class="modal">
+      <div class="box">
+        <div class="row">
+          <h3>Konfirmasi hitung ulang</h3>
+        </div>
+        <div class="row">
+          <p>Tindakan ini akan mengosongkan data saat ini untuk memulai hitung ulang!</p>
+        </div>
+        <div class="row center mt-20">
+          <button id="batalHitungUlang" class="close">Batal</button>
+          <button id="konfirmasiHitungUlang" class="save">Hitung ulang</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="modalBackupData" class="modal">
+      <div class="box">
+        <div class="row">
+          <h3>Konfirmasi</h3>
+        </div>
+        <div class="row">
+          <p>Tindakan ini akan membackup data saat ini, akan disimpan sebagai file JSON untuk dibuka kembali kapan saja!</p>
+        </div>
+        <div class="row center mt-20">
+          <button id="batalBackupData" class="close">Batal</button>
+          <button id="konfirmasiBackupData" class="save">Backup data</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="btn-fixed">
+      <button type="button" id="btnKalkulator">
+        <i class="fa-solid fa-calculator"></i>
+      </button>
+    
+      <button id="btnOpen" type="button" class="btn-add"><i class="fa-solid fa-plus"></i></button>
+    </div>
+
+  </div>
+
+  <!-- Input untuk memilih file backup -->
+  <input type="file" id="fileBackup" accept=".txt,text/plain,.json,app" hidden>
+
+  <!-- Halaman arsip backup -->
+  <div id="halamanBackup" hidden>
+
+    <header class="header">
+      <h3 class="title">
+        <i class="fa-solid fa-calculator"></i>
+        Arsip Hitung Barang
+      </h3>
+
+      <button id="tutupBackup" type="button">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </header>
+
+    <div class="infoBackup">
+      <h3 id="tanggalBackup"></h3>
+      <p id="bulanBackup"></p>
+    </div>
+
+    <div class="wrapper">
+      <div class="content">
+        <div id="tablesBackup" class="tables"></div>
+      </div>
+      
+      <div id="tabelRincianBackup" class="rincian"></div>
+
+    </div>
+
+  </div>
+
+  <div id="modalPengumuman" class="modal">
+  
+    <div class="modal-content">
+  
+      <div class="modal-header">
+        <h3>Pusat Pengumuman</h3>
+  
+        <button id="tutupPengumuman" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+  
+      <div id="daftarPengumuman"></div>
+  
+    </div>
+  
+  </div>
+  
+  <div id="modalInstal" class="modal">
+    <div class="box">
+      <div class="row">
+        <h3><i class="fa-solid fa-mobile-screen-button"></i> Instal HBToko</h3>
+      </div>
+      <div class="row center">
+        <img src="./og-pw-hb-toko.png"/>
+      </div>
+      <div class="row">
+        <p>
+          Instal aplikasi Hitung Barang agar lebih
+          mudah dan cepat diakses melalui layar utama
+          perangkat Anda.
+        </p>
+      </div>
+      <div class="row center mt-20">
+        <button id="batalInstal" class="close">
+          Nanti Saja
+        </button>
+        <button id="lanjutInstal" class="save">
+          <i class="fa-solid fa-download"></i>
+          Instal Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ===================================
+       MODAL ALERT CUSTOM
+  =================================== -->
+  
+  <div id="modalAlertCustom" class="modal-alert-custom">
+  
+    <div class="alert-custom-box">
+  
+      <div id="alertCustomIkon" class="alert-custom-ikon">
+        <i class="fas fa-circle-info"></i>
+      </div>
+  
+      <h3 id="alertCustomJudul">Informasi</h3>
+  
+      <div id="alertCustomPesan" class="alert-custom-pesan">
+        Pesan pemberitahuan
+      </div>
+  
+      <div class="alert-custom-tombol">
+  
+        <button
+          type="button"
+          id="btnAlertCustomBatal"
+          class="alert-btn-batal">
+          Batal
+        </button>
+  
+        <button
+          type="button"
+          id="btnAlertCustomLanjut"
+          class="alert-btn-lanjut">
+          Mengerti
+        </button>
+  
+      </div>
+  
+    </div>
+  
+  </div>
+  
+  <!-- MODAL KALKULATOR -->
+  <div id="modalKalkulator" class="modal-kalkulator">
+    
+    <div class="kalkulator-panel">
+      
+      <div class="kalkulator-header">
+        <div class="handle-kalkulator"></div>
+        
+        <h3>
+          <i class="fa-solid fa-calculator"></i>
+          Kalkulator
+        </h3>
+        
+        <button type="button" id="btnTutupKalkulator">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <div class="kalkulator-display">
+        <div id="kalkulatorRiwayat"></div>
+        <div id="kalkulatorLayar">0</div>
+      </div>
+      
+      <div class="kalkulator-tombol">
+        
+        <button data-action="clear">AC</button>
+        <button data-action="hapus">⌫</button>
+        <button data-action="persen">%</button>
+        <button class="operator" data-action="operator" data-value="/">÷</button>
+        
+        <button data-value="7">7</button>
+        <button data-value="8">8</button>
+        <button data-value="9">9</button>
+        <button class="operator" data-action="operator" data-value="*">×</button>
+        
+        <button data-value="4">4</button>
+        <button data-value="5">5</button>
+        <button data-value="6">6</button>
+        <button class="operator" data-action="operator" data-value="-">−</button>
+        
+        <button data-value="1">1</button>
+        <button data-value="2">2</button>
+        <button data-value="3">3</button>
+        <button class="operator" data-action="operator" data-value="+">+</button>
+        
+        <button data-action="tanda">±</button>
+        <button data-value="0">0</button>
+        <button data-action="desimal">.</button>
+        <button class="operator" data-action="hasil">=</button>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <script src="./pengumuman.js"></script>
+  <script src="./script.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,1392 @@
+
+/* ===================================
+   ROOT / VARIABEL WARNA
+=================================== */
+
+:root {
+  /* WARNA UTAMA */
+  --merah: #ef4444;
+  --putih: #ffffff;
+  --biru: #1688c9;
+  --hitam: #263746;
+  --hijau: #16a36a;
+  --orange: #f59e0b;
+
+  /* WARNA LATAR DAN TEKS */
+  --background: #f4f7fa;
+  --text: #263746;
+  --border: #e5eaf0;
+
+  /* VARIASI WARNA */
+  --biru-gelap: #0873b2;
+  --biru-trans: #1688c975;
+  --biru-muda: #e8f4fc;
+  --merah-muda: #fef2f2;
+  --hijau-muda: #ecfdf5;
+  --orange-muda: #fffbeb;
+
+  /* WARNA PENDUKUNG */
+  --abu: #8493a0;
+  --abu-muda: #f1f5f9;
+  --abu-gelap: #64748b;
+
+  /* EFEK */
+  --bayangan: 0 2px 10px rgba(38, 55, 70, 0.08);
+  --radius: 12px;
+  --radius-besar: 16px;
+}
+
+
+/* ===================================
+   RESET DAN DASAR
+=================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  caret-color: var(--biru);
+}
+
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-size: 16px;
+  font-family: sans-serif;
+  color: var(--text);
+  background: var(--background);
+  padding-top: 40px;
+}
+
+img {
+  width: 100%;
+}
+
+p {
+  margin-bottom: 20px;
+}
+
+p:last-of-type {
+  margin-bottom: 0;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+
+/* ===================================
+   AREA SCROLL
+=================================== */
+
+.auto-y {
+  position: relative;
+  overflow-y: auto;
+  max-height: calc(100dvh - 147px);
+}
+
+.auto-y h4 {
+  margin-bottom: 15px;
+}
+
+.auto-y p {
+  margin-bottom: 15px;
+}
+
+.auto-y button {
+  background: var(--putih);
+  margin: 10px 0;
+  color: var(--biru) !important;
+  border: 1px solid var(--biru) !important;
+}
+
+.auto-y button:hover {
+  background: var(--biru);
+  color: var(--putih) !important;
+  border-color: var(--biru-gelap) !important;
+}
+
+.auto-y img {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.auto-y hr {
+  margin-bottom: 15px;
+  border-color: var(--border);
+}
+
+
+/* ===================================
+   TOMBOL TAMBAH
+=================================== */
+
+.btn-fixed {
+  position: fixed;
+  z-index: 1000;
+  bottom: 12px;
+  right: 8px;
+}
+
+.btn-fixed button {
+  background: var(--hijau);
+  border-radius: 50%;
+  border: 0;
+  box-shadow: 0 0 0 2px var(--putih), var(--bayangan);
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: var(--putih);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#btnKalkulator {
+  background: #00000020;
+  color: #00000095;
+  text-shadow: 0 0 5px #ffffff;
+  box-shadow: -1px 1px 1px #00000050;
+  margin-bottom: 20px;
+}
+
+#btnKalkulator:active {
+  background: var(--biru);
+  color: var(--putih);
+  text-shadow: none;
+}
+
+.btn-add:hover,
+.btn-add:active {
+  background: var(--biru-gelap);
+  transform: scale(0.92);
+}
+
+
+/* ===================================
+   HEADER
+=================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding: 0 10px;
+  height: 40px;
+  background: var(--biru);
+  position: fixed;
+  top: 0;
+  z-index: 999;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.header .title {
+  text-align: center;
+  font-size: 20px;
+  color: var(--putih);
+}
+
+.header button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--putih);
+}
+
+
+/* ===================================
+   TOMBOL INSTAL
+=================================== */
+
+#btnInstal {
+  width: 50px;
+  height: auto;
+  border: 0;
+  padding: 4px 6px 4px 4px;
+  border-radius: 6px;
+  font-size: 10px;
+  color: var(--biru);
+  background: var(--putih);
+  font-weight: 650;
+  display: none;
+  justify-content: center;
+}
+
+#btnInstal.show {
+  display: flex;
+}
+
+#btnInstal:hover {
+  background: var(--biru-muda);
+  color: var(--biru-gelap);
+}
+
+
+/* ===================================
+   PENGUMUMAN
+=================================== */
+
+#badgePengumuman {
+  display: none;
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--merah);
+  border-radius: 50%;
+  top: 6px;
+  right: 9px;
+}
+
+#btnPengumuman {
+  position: relative;
+  background: transparent;
+  border: 0;
+}
+
+#btnPengumuman i {
+  font-size: 18px;
+}
+
+#modalPengumuman {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(38,55,70,0.5);
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+#modalPengumuman.show {
+  display: flex;
+}
+
+#modalPengumuman .modal-content {
+  background: var(--putih);
+  width: 100%;
+  max-width: 450px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: var(--radius-besar);
+  padding: 15px;
+  box-shadow: var(--bayangan);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.modal-header button {
+  background: transparent;
+  border: 0;
+}
+
+.itemPengumuman {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.itemPengumuman.belumDibaca {
+  background: var(--hijau-muda);
+}
+
+.itemPengumuman.arsipLama {
+  opacity: 0.7;
+  background: var(--abu-muda);
+}
+
+.itemPengumuman.penting {
+  border-left: 4px solid var(--merah);
+}
+
+.itemPengumuman h4 {
+  margin: 0 0 5px;
+}
+
+.itemPengumuman p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.itemPengumuman small {
+  color: var(--abu-gelap);
+}
+
+.labelPengumuman {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 4px 7px;
+  border-radius: 5px;
+  margin-top: 7px;
+}
+
+.labelBaru {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.labelDibaca {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.labelArsip {
+  background: #e5e7eb;
+  color: #6b7280;
+}
+
+.labelPenting {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* ===================================
+   MENU DROPDOWN
+=================================== */
+
+.menu-container {
+  position: relative;
+}
+
+#tombolMenu {
+  font-size: 20px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 220px;
+  padding: 6px;
+  background: var(--putih);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(38,55,70,0.12);
+  display: none;
+  z-index: 1000;
+}
+
+.dropdown-menu.show {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-menu button {
+  width: auto;
+  height: auto;
+  padding: 12px;
+  text-align: left;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 8px;
+  text-transform: capitalize;
+  color: var(--biru);
+}
+
+.dropdown-menu button:hover {
+  background: var(--biru-muda);
+  color: var(--biru-gelap);
+}
+
+
+/* ===================================
+   WRAPPER
+=================================== */
+
+.wrapper {
+  background: var(--background);
+  min-height: calc(100dvh - 40px);
+  padding-bottom: 1px;
+}
+
+
+/* ===================================
+   TABEL PRODUK
+=================================== */
+
+.tables .tab-box {
+  width: 100%;
+  position: relative;
+  overflow-y: hidden;
+  overflow-x: auto;
+}
+
+.tables .tab-box:last-of-type {
+  margin-bottom: 0;
+}
+
+.tables h3 {
+  text-align: center;
+  color: var(--putih);
+  position: sticky;
+  top: 0;
+  left: 0;
+  height: 30px;
+  background: var(--hitam);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.tables table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--putih);
+}
+
+.tables table:last-child {
+  margin-bottom: 0;
+}
+
+.tables thead tr {
+  position: sticky;
+  top: 30px;
+  z-index: 99;
+}
+
+.tables thead th {
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--border);
+  background: var(--biru-trans);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.tables tbody td {
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 650;
+  border-bottom: 1px solid var(--border);
+}
+
+.tables tbody td.start {
+  text-align: left;
+}
+
+.tables tbody td.end {
+  text-align: right;
+}
+
+.tables tbody tr:nth-child(even) {
+  background: var(--abu-muda);
+}
+
+.tables tbody tr:hover {
+  background: var(--biru-muda);
+}
+
+.tables thead th:nth-child(1),
+.tables tbody td:nth-child(1) {
+  position: sticky;
+  left: 0;
+}
+
+.tables thead th:last-of-type,
+.tables tbody td:last-of-type {
+  position: sticky;
+  right: 0;
+}
+
+.tables thead th:nth-child(1),
+.tables thead th:last-of-type {
+  background: var(--biru-trans);
+}
+
+.tables tbody tr td:nth-child(1),
+.tables tbody tr td:last-of-type {
+  background: var(--putih);
+}
+
+.tables tbody tr:hover td:nth-child(1),
+.tables tbody tr:hover td:last-of-type {
+  background: var(--biru-muda);
+}
+
+.tables tbody tr:nth-child(even) td:nth-child(1),
+.tables tbody tr:nth-child(even) td:last-of-type {
+  background: var(--abu-muda);
+}
+
+.tables tbody tr:nth-child(even):hover td:nth-child(1),
+.tables tbody tr:nth-child(even):hover td:last-of-type {
+  background: var(--biru-muda);
+}
+
+
+/* ===================================
+   FOOTER TABEL
+=================================== */
+
+.tables .footer {
+  background: var(--biru-trans);
+  border: 0;
+  padding: 6px 4px;
+  font-weight: 750;
+  font-size: 16px;
+  color: var(--text);
+  display: flex;
+  justify-content: space-around;
+  position: sticky;
+  left: 0;
+}
+
+
+/* ===================================
+   TOMBOL AKSI TABEL
+=================================== */
+
+.tables tbody td:last-of-type div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  text-align: right;
+}
+
+.tables tbody td span {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--putih);
+  border-radius: 6px;
+  border: 1px solid var(--hijau);
+}
+
+.tables tbody td span:nth-child(2) {
+  border-color: var(--merah);
+}
+
+.tables tbody td span i {
+  font-size: 16px;
+  color: var(--hijau);
+}
+
+.tables tbody td span:nth-child(2) i {
+  color: var(--merah);
+}
+
+.tables tbody td span i:hover {
+  background: var(--biru-muda);
+  scale: 0.85;
+}
+
+
+/* ===================================
+   RINCIAN BARANG
+=================================== */
+
+.rincian {
+  margin: 10px 4px;
+  padding: 0;
+  display: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--putih);
+}
+
+.rincian.show {
+  display: block;
+}
+
+.rincian table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rincian table .end {
+  text-align: right;
+}
+
+.rincian table th {
+  text-align: center;
+  text-transform: capitalize;
+  background: var(--hitam);
+  color: var(--putih);
+  padding: 8px;
+}
+
+.rincian table tr {
+  background: var(--putih);
+}
+
+.rincian table tr:nth-child(even) {
+  background: var(--abu-muda);
+}
+
+.rincian table td {
+  padding: 6px 10px;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.rincian table tr.line td {
+  background: var(--biru-trans);
+  color: var(--text);
+}
+
+.rincian table tbody td:last-of-type {
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+}
+
+.rincian table tbody td:last-of-type span {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--putih);
+  border-radius: 5px;
+  border: 1px solid var(--hijau);
+}
+
+.rincian table tbody span.btn-masuk,
+.rincian table tbody span.btn-keluar {
+  width: 35px !important;
+  height: 26px !important;
+}
+
+.rincian table tbody td:last-of-type span.btn-hapus {
+  background: var(--merah-muda);
+  border-color: var(--merah);
+}
+
+.rincian table tbody td:last-of-type span.btn-hapus i {
+  color: var(--merah);
+}
+
+.rincian table tbody td:last-of-type i {
+  color: var(--hijau);
+  font-size: 18px;
+}
+
+.rincian table tbody td:last-of-type span:hover {
+  border-color: var(--hitam);
+}
+
+.rincian table tbody td:last-of-type i:hover {
+  color: var(--hitam);
+}
+
+.rincian table tbody td:last-of-type span.btn-hapus:hover i {
+  color: var(--hitam);
+}
+
+.rincian table tbody td:last-of-type .btn {
+  background: var(--putih);
+  border: 1px solid var(--biru);
+  padding: 2px;
+  border-radius: 5px;
+}
+
+.rincian table tbody td:last-of-type .btn.btn-keluar {
+  border-color: var(--merah);
+}
+
+.rincian table tbody td:last-of-type .btn i {
+  color: var(--biru);
+  font-size: 14px;
+}
+
+.rincian table tbody td:last-of-type .btn.btn-keluar i {
+  color: var(--merah);
+}
+
+.rincian table tbody td:last-of-type .btn.btn-masuk:hover {
+  border-color: var(--hijau);
+}
+
+.rincian table tbody td:last-of-type .btn:hover {
+  background: var(--biru);
+}
+
+.rincian table tbody td:last-of-type .btn:hover i {
+  color: var(--putih);
+}
+
+
+/* ===================================
+   TOMBOL FINISHING
+=================================== */
+
+.rincian .finishing {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rincian .finishing button {
+  width: 100%;
+  height: 40px;
+  background: var(--merah);
+  color: var(--putih);
+  font-weight: 650;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.rincian .finishing button:last-of-type {
+  background: var(--biru);
+}
+
+
+/* ===================================
+   DUKUNGAN
+=================================== */
+
+.dukungan {
+  display: none;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.dukungan.show {
+  display: flex;
+}
+
+.dukungan button {
+  background: var(--putih);
+  color: var(--biru);
+  border: 0;
+  text-transform: capitalize;
+}
+
+.dukungan button:hover {
+  color: var(--merah);
+}
+
+
+/* ===================================
+   MODAL
+=================================== */
+
+.modal {
+  position: fixed;
+  width: 100%;
+  background: rgba(38,55,70,0.5);
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 999;
+  display: none;
+}
+
+.modal.show {
+  display: block;
+}
+
+.box {
+  position: fixed;
+  width: 90%;
+  max-width: 300px;
+  padding: 16px;
+  background: var(--putih);
+  border-radius: var(--radius-besar);
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 30px rgba(38,55,70,0.15);
+}
+
+.modal.max-top .box {
+  top: 40%;
+  transform: translate(-50%, -40%);
+}
+
+.box .row {
+  margin-bottom: 10px;
+}
+
+.box .col {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.box .col.on-off label {
+  color: var(--biru);
+  font-size: 14px;
+}
+
+.box .col.on-off #toggleAuto i {
+  font-size: 24px;
+  color: var(--abu);
+}
+
+.box .col.on-off #toggleAuto i.fa-toggle-on {
+  color: var(--biru);
+}
+
+.box .mt-20 {
+  margin-top: 20px;
+}
+
+.box .center {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.box .center button {
+  width: 100%;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.box label {
+  color: var(--hitam);
+  font-weight: 500;
+}
+
+.box h3 {
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.box input,
+.box select,
+.box textarea {
+  display: block;
+  padding: 10px;
+  width: 100%;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--putih);
+  color: var(--text);
+  font-family: inherit;
+}
+
+.box textarea {
+  height: 180px;
+}
+
+.box input::placeholder,
+.box textarea::placeholder {
+  color: var(--abu);
+  font-family: monospace;
+}
+
+.box input:focus,
+.box select:focus,
+.box textarea:focus {
+  outline: none;
+  border-color: var(--biru);
+  box-shadow: 0 0 0 3px rgba(22,136,201,0.12);
+}
+
+.box .col input {
+  border-radius: 8px 0 0 8px;
+}
+
+.box .col input:nth-child(2) {
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.box .col select {
+  background: var(--putih);
+  border-radius: 8px 0 0 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.box button {
+  padding: 10px;
+  color: var(--putih);
+  font-weight: 600;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+}
+
+.box button.close {
+  background: var(--abu-gelap);
+}
+
+.box button.clear {
+  background: var(--orange);
+}
+
+.box button.save {
+  background: var(--biru);
+}
+
+
+/* ===================================
+   HALAMAN BACKUP
+=================================== */
+
+#halamanBackup {
+  background: var(--putih);
+  min-height: 100vh;
+}
+
+#halamanBackup .infoBackup {
+  background: var(--biru);
+  color: var(--putih);
+  padding: 12px;
+  text-align: center;
+}
+
+#halamanBackup .infoBackup h3 {
+  margin: 0;
+}
+
+#halamanBackup .infoBackup p {
+  margin: 5px 0 0;
+}
+
+#tutupBackup {
+  background: transparent;
+  color: var(--putih);
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+}
+
+
+/* ===================================
+   ANIMASI PRODUK BARU
+=================================== */
+
+@keyframes sorotProduk {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+
+  20%,
+  80% {
+    background-color: #b9f6ca;
+  }
+}
+
+.baris-produk-baru {
+  animation: sorotProduk 3s ease-in-out;
+}
+
+
+/* ===================================
+   HALAMAN AWAL
+=================================== */
+
+.starting {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  text-align: center;
+  display: none;
+}
+
+.starting.show {
+  display: block;
+}
+
+.starting h3 {
+  margin-bottom: 20px;
+  text-transform: capitalize;
+}
+
+
+/* ===================================
+   GAMBAR PANDUAN
+=================================== */
+
+.gambarPanduan {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  background: var(--biru-muda);
+  margin: 10px auto 20px;
+  overflow: hidden;
+}
+
+.gambarPanduan img {
+  width: 100%;
+  margin: 0;
+  display: block;
+  border: 4px solid var(--biru-muda);
+  border-radius: var(--radius);
+}
+
+
+/* ===================================
+   VIDEO PANDUAN
+=================================== */
+
+.videoPanduan {
+  width: 100%;
+  aspect-ratio: 9 / 12;
+  overflow: hidden;
+  border-radius: var(--radius);
+  margin: 10px auto 20px;
+  position: relative;
+  border: 4px solid var(--biru-muda);
+}
+
+.videoPanduan iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* =================================
+   MODAL KALKULATOR
+================================= */
+
+.modal-kalkulator {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.45);
+  
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-kalkulator.aktif {
+  opacity: 1;
+  visibility: visible;
+}
+
+.kalkulator-panel {
+  width: 100%;
+  max-width: 500px;
+  background: #f1f5f9;
+  border-radius: 22px 22px 0 0;
+  padding: 12px 20px 25px;
+  padding-bottom: calc(25px + env(safe-area-inset-bottom));
+  
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.modal-kalkulator.aktif .kalkulator-panel {
+  transform: translateY(0);
+}
+
+.kalkulator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.handle-kalkulator {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 5px;
+  border-radius: 10px;
+  background: #cbd5e1;
+}
+
+.kalkulator-header h3 {
+  font-size: 18px;
+  color: #1e293b;
+  margin: 12px 0 0;
+}
+
+#btnTutupKalkulator {
+  border: none;
+  background: #e2e8f0;
+  color: #334155;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.kalkulator-display {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 15px;
+  text-align: right;
+  min-height: 85px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+#kalkulatorRiwayat {
+  color: #64748b;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+#kalkulatorLayar {
+  color: #1e293b;
+  font-size: 32px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.kalkulator-tombol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.kalkulator-tombol button {
+  border: none;
+  border-radius: 12px;
+  height: 50px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 21px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kalkulator-tombol button:active {
+  transform: scale(0.95);
+  background: #e2e8f0;
+}
+
+.kalkulator-tombol button.operator {
+  background: #1688c9;
+  color: #ffffff;
+}
+
+.kalkulator-tombol button.operator:active {
+  background: #0874b3;
+}
+
+@media (max-height: 650px) {
+  .kalkulator-panel {
+    padding-top: 8px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  
+  .kalkulator-tombol {
+    gap: 6px;
+  }
+  
+  .kalkulator-tombol button {
+    height: 48px;
+  }
+}
+
+/* ===================================
+   ALERT CUSTOM
+=================================== */
+
+.modal-alert-custom {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(38, 55, 70, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-alert-custom.show {
+  display: flex;
+}
+
+.alert-custom-box {
+  width: 100%;
+  max-width: 340px;
+  background: var(--putih);
+  border-radius: 18px;
+  padding: 24px 20px 20px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  animation: alertCustomMasuk 0.2s ease;
+}
+
+@keyframes alertCustomMasuk {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* IKON */
+
+.alert-custom-ikon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--biru-muda);
+  color: var(--biru);
+}
+
+.alert-custom-ikon i {
+  font-size: 27px;
+}
+
+/* VARIASI IKON */
+
+.alert-custom-ikon.info {
+  background: var(--biru-muda);
+  color: var(--biru);
+}
+
+.alert-custom-ikon.success {
+  background: var(--hijau-muda);
+  color: var(--hijau);
+}
+
+.alert-custom-ikon.warning {
+  background: var(--orange-muda);
+  color: var(--orange);
+}
+
+.alert-custom-ikon.danger {
+  background: var(--merah-muda);
+  color: var(--merah);
+}
+
+.alert-custom-ikon.question {
+  background: var(--biru-muda);
+  color: var(--biru);
+}
+
+/* JUDUL */
+
+.alert-custom-box h3 {
+  color: var(--hitam);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* PESAN */
+
+.alert-custom-pesan {
+  color: var(--abu-gelap);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin-bottom: 22px;
+}
+
+/* TOMBOL */
+
+.alert-custom-tombol {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.alert-custom-tombol button {
+  max-width: 70%;
+  flex: 1;
+  min-width: 0;
+  padding: 11px 10px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.alert-custom-tombol button:active {
+  transform: scale(0.96);
+}
+
+/* BATAL */
+
+.alert-btn-batal {
+  background: var(--abu-muda);
+  color: var(--abu-gelap);
+  display: none;
+}
+
+.alert-btn-batal.show {
+  display: block;
+}
+
+/* LANJUT */
+
+.alert-btn-lanjut {
+  background: var(--biru);
+  color: var(--putih);
+}
+
+.alert-btn-lanjut:hover {
+  background: var(--biru-gelap);
+}
+
+/* WARNA TOMBOL BERDASARKAN TIPE */
+
+.alert-custom-box.success .alert-btn-lanjut {
+  background: var(--hijau);
+}
+
+.alert-custom-box.warning .alert-btn-lanjut {
+  background: var(--orange);
+}
+
+.alert-custom-box.danger .alert-btn-lanjut {
+  background: var(--merah);
+}
