@@ -378,9 +378,14 @@ p:last-of-type {
   top: calc(100% + 8px);
   right: 0;
   width: 220px;
+  min-height: 0;
+  max-height: calc(100dvh - 89px);
+  overflow-y: auto;
   padding: 6px;
   background: var(--putih);
-  border: 1px solid var(--border);
+  border: 10px solid var(--putih);
+  border-left: 0;
+  border-right: 0;
   border-radius: var(--radius);
   box-shadow: 0 6px 20px rgba(38,55,70,0.12);
   display: none;
@@ -807,35 +812,39 @@ p:last-of-type {
 
 .modal {
   position: fixed;
-  width: 100%;
-  background: rgba(38,55,70,0.5);
-  left: 0;
-  top: 0;
-  bottom: 0;
-  z-index: 999;
-  display: none;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .modal.show {
-  display: block;
+  opacity: 1;
+  visibility: visible;
 }
 
 .box {
-  position: fixed;
-  width: 90%;
-  max-width: 300px;
-  padding: 16px;
-  background: var(--putih);
-  border-radius: var(--radius-besar);
-  left: 50%;
-  top: 10px;
-  transform: translateX(-50%);
-  box-shadow: 0 8px 30px rgba(38,55,70,0.15);
+  width: 100%;
+  max-width: 500px;
+  min-height: 0;
+  max-height: calc(100dvh - 10px);
+  overflow-y: auto;
+  background: #f1f5f9;
+  border-radius: 22px 22px 0 0;
+  padding: 12px 20px 25px;
+  padding-bottom: calc(25px + env(safe-area-inset-bottom));
+  
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
 }
 
-.modal.max-top .box {
-  top: 40%;
-  transform: translate(-50%, -40%);
+.modal.show .box {
+  transform: translateY(0);
 }
 
 .box .row {
@@ -873,7 +882,7 @@ p:last-of-type {
 }
 
 .box .center button {
-  width: 100%;
+  width: 50%;
   white-space: nowrap;
   text-transform: capitalize;
 }
@@ -925,7 +934,6 @@ p:last-of-type {
 }
 
 .box .col input:nth-child(2) {
-  border-left: 0;
   border-radius: 0 8px 8px 0;
 }
 
@@ -938,7 +946,7 @@ p:last-of-type {
 }
 
 .box button {
-  padding: 10px;
+  padding: 12px 10px;
   color: var(--putih);
   font-weight: 600;
   border-radius: 8px;
@@ -947,7 +955,7 @@ p:last-of-type {
 }
 
 .box button.close {
-  background: var(--abu-gelap);
+  background: var(--abu);
 }
 
 .box button.clear {
@@ -1089,11 +1097,9 @@ p:last-of-type {
   inset: 0;
   z-index: 9999;
   background: rgba(0, 0, 0, 0.45);
-  
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -1307,7 +1313,8 @@ p:last-of-type {
   color: var(--orange);
 }
 
-.alert-custom-ikon.danger {
+.alert-custom-ikon.danger,
+.alert-custom-ikon.delete {
   background: var(--merah-muda);
   color: var(--merah);
 }
@@ -1394,6 +1401,216 @@ p:last-of-type {
   background: var(--orange);
 }
 
-.alert-custom-box.danger .alert-btn-lanjut {
+.alert-custom-box.danger .alert-btn-lanjut,
+.alert-custom-box.delete .alert-btn-lanjut {
   background: var(--merah);
+}
+
+
+/* ===================================
+   AUTO SUGGEST MASTER BARANG
+=================================== */
+
+.autocomplete {
+  position: relative;
+  width: 100%;
+}
+
+.saran-merek {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: 180px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #dce3e9;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.saran-merek[hidden] {
+  display: none;
+}
+
+.item-saran {
+  padding: 12px;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.item-saran:last-child {
+  border-bottom: none;
+}
+
+.item-saran:active {
+  background: #eaf5fc;
+}
+
+.item-saran small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #777;
+}
+
+
+/* SUBMENU PENGATURAN */
+
+.submenu-container {
+  width: 100%;
+}
+
+.submenu {
+  display: none;
+  padding-left: 18px;
+}
+
+.submenu.aktif {
+  display: block;
+}
+
+.submenu button {
+  width: 100%;
+}
+
+.submenu-icon {
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+
+.submenu-container.aktif .submenu-icon {
+  transform: rotate(180deg);
+}
+
+
+/* ===================================
+   MODAL MASTER BARANG
+=================================== */
+
+.modal-master .form-master {
+  background: var(--putih);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.modal-master .form-master .row {
+  margin-bottom: 12px;
+}
+
+.modal-master .form-master .row:last-child {
+  margin-bottom: 0;
+}
+
+.modal-master .form-master h4 {
+  margin: 0 0 14px;
+  color: var(--biru);
+}
+
+.modal-master .daftar-master {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  max-height: calc(35dvh + 6px);
+  overflow-y: auto;
+}
+
+.modal-master .item-master {
+  background: var(--putih);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-master .item-box .nama {
+  font-weight: 600;
+  color: var(--hitam);
+}
+
+.modal-master .item-box .detail {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--abu);
+}
+
+.modal-master .item-master .aksi {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-master .item-master .aksi button {
+  flex: 1;
+  padding: 0;
+  margin: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--putih);
+  background: var(--orange);
+}
+
+.modal-master .item-master .aksi button:nth-child(2) {
+  background: var(--merah);
+}
+
+
+/* AUTOCOMPLETE MASTER BARANG */
+
+.autocomplete {
+  position: relative;
+  width: 100%;
+}
+
+.saran-merek {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.saran-merek[hidden] {
+  display: none;
+}
+
+.item-saran {
+  padding: 11px 13px;
+  border-bottom: 1px solid #edf0f3;
+  cursor: pointer;
+}
+
+.item-saran:last-child {
+  border-bottom: none;
+}
+
+.item-saran:active {
+  background: #edf6fc;
+}
+
+.nama-saran {
+  font-weight: 600;
+  color: #222;
+}
+
+.detail-saran {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #64748b;
 }

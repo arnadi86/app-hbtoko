@@ -71,10 +71,27 @@
           Kirim laporan
         </button>
         
-        <button data-menu="pengaturan" type="button">
-          <i class="fa-solid fa-gear"></i>
-          Pengaturan
-        </button>
+        <div class="submenu-container">
+        
+          <button id="btnPengaturan" type="button">
+            <i class="fa-solid fa-gear"></i>
+            Pengaturan
+            <i class="fa-solid fa-chevron-down submenu-icon"></i>
+          </button>
+        
+          <div id="submenuPengaturan" class="submenu">
+            <button data-menu="pengaturanToko" type="button">
+              <i class="fa-solid fa-store"></i>
+              Pengaturan toko
+            </button>
+        
+            <button data-menu="tambahProduk" type="button">
+              <i class="fa-solid fa-box"></i>
+              Tambah produk
+            </button>
+          </div>
+        
+        </div>
         
         <button data-menu="bantuan" type="button">
           <i class="fa-solid fa-message"></i>
@@ -169,10 +186,16 @@
         <div class="row">
           <h3>Data produk</h3>
         </div>
+
         <div class="row">
           <label for="merek">Merek/nama</label>
-          <input type="text" id="merek" enterkeyhint="next">
+          <div class="autocomplete">
+            <input type="text" id="merek" enterkeyhint="next" autocomplete="off">
+            <div id="saranMerek" class="saran-merek" hidden></div>
+          </div>
         </div>
+
+
         <div class="row">
           <div class="col">
             <label for="ukuran">Pilih ukuran</label>
@@ -256,6 +279,101 @@
       <button id="btnOpen" type="button" class="btn-add"><i class="fa-solid fa-plus"></i></button>
     </div>
 
+  </div>
+  
+  <!-- MODAL MASTER BARANG -->
+  <div id="modalMasterBarang" class="modal modal-master">
+  
+    <div class="box">
+  
+      <div class="row">
+        <h3>Master Barang</h3>
+      </div>
+  
+      <!-- FORM MASTER -->
+      <div class="form-master">
+  
+        <!--<h4>Tambah Produk</h4>-->
+  
+        <div class="row">
+          <label for="masterMerek">Merek/nama</label>
+          <input
+            type="text"
+            id="masterMerek"
+            placeholder="Masukkan nama atau merek"
+            autocomplete="off"
+          >
+        </div>
+  
+        <div class="row">
+  
+          <div class="col">
+            <label for="masterUkuran">Ukuran</label>
+            <label for="masterModal">Modal per kg</label>
+          </div>
+  
+          <div class="col">
+  
+            <select id="masterUkuran">
+              <option value="">Pilih ukuran</option>
+              <option value="5 kg">Kemasan 5 kg</option>
+              <option value="10 kg">Kemasan 10 kg</option>
+              <option value="20 kg">Kemasan 20 kg</option>
+              <option value="25 kg">Kemasan 25 kg</option>
+              <option value="50 kg">Beras 50 kg</option>
+              <option value="eceran">Beras eceran</option>
+              <option value="bukaan">Beras bukaan</option>
+              <option value="4 kg">Kemasan 4 kg</option>
+              <option value="8 kg">Kemasan 8 kg</option>
+              <option value="16 kg">Kemasan 16 kg</option>
+              <option value="48 kg">Beras 48 kg</option>
+            </select>
+  
+            <input
+              type="text"
+              id="masterModal"
+              placeholder="Harga modal"
+              inputmode="decimal"
+            >
+  
+          </div>
+  
+        </div>
+  
+        <div class="row center mt-20">
+          <button id="simpanMaster" class="save" type="button">
+            <i class="fa-solid fa-plus"></i>
+            Simpan Produk
+          </button>
+        </div>
+  
+      </div>
+  
+      <!-- DAFTAR MASTER -->
+      <div class="row">
+        <h3>Daftar Produk</h3>
+      </div>
+  
+      <div id="daftarMasterBarang" class="daftar-master">
+  
+        <div class="item-master">
+          <div class="nama">Belum ada produk</div>
+          <div class="detail">
+            Produk yang disimpan akan muncul di sini.
+          </div>
+        </div>
+  
+      </div>
+  
+      <!-- TOMBOL TUTUP -->
+      <div class="row center mt-20">
+        <button id="tutupMaster" class="close" type="button">
+          Tutup
+        </button>
+      </div>
+  
+    </div>
+  
   </div>
 
   <!-- Input untuk memilih file backup -->

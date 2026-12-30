@@ -1,14 +1,17 @@
 // membuat database
+
 let db;
+
 function bukaDatabase() {
 
   return new Promise((resolve, reject) => {
 
-    const request = indexedDB.open("DatabaseToko", 15);
+    const request = indexedDB.open("DatabaseToko", 16);
 
     request.onupgradeneeded = (event) => {
+
       const database = event.target.result;
-      
+
       // Object Store produk
       if (!database.objectStoreNames.contains("produk")) {
         database.createObjectStore("produk", {
@@ -24,6 +27,23 @@ function bukaDatabase() {
           autoIncrement: true
         });
       }
+
+      // Object Store master barang
+      if (!database.objectStoreNames.contains("masterBarang")) {
+        const master = database.createObjectStore("masterBarang", {
+          keyPath: "id",
+          autoIncrement: true
+        });
+
+        master.createIndex("merek", "merek", {
+          unique: false
+        });
+
+        master.createIndex("ukuran", "ukuran", {
+          unique: false
+        });
+      }
+
     };
 
     request.onsuccess = (event) => {
@@ -100,6 +120,306 @@ async function ambilSemuaProduk() {
 
 }
 
+
+// ===================================
+// DATABASE MASTER BARANG
+// ===================================
+
+// SIMPAN MASTER BARANG
+function simpanMasterBarang(data) {
+  return new Promise((resolve, reject) => {
+
+    const transaksi = db.transaction(
+      "masterBarang",
+      "readwrite"
+    );
+
+    const store = transaksi.objectStore("masterBarang");
+
+    const request = data.id
+      ? store.put(data)
+      : store.add(data);
+
+    request.onsuccess = () => {
+      resolve(request.result);
+    };
+
+    request.onerror = () => {
+      reject(request.error);
+    };
+
+  });
+}
+
+
+// AMBIL SEMUA MASTER BARANG
+function ambilSemuaMasterBarang() {
+  return new Promise((resolve, reject) => {
+
+    const transaksi = db.transaction(
+      "masterBarang",
+      "readonly"
+    );
+
+    const store = transaksi.objectStore("masterBarang");
+    const request = store.getAll();
+
+    request.onsuccess = () => {
+      resolve(request.result);
+    };
+
+    request.onerror = () => {
+      reject(request.error);
+    };
+
+  });
+}
+
+// HAPUS MASTER BARANG
+function hapusMasterBarang(id) {
+  return new Promise((resolve, reject) => {
+
+    const transaksi = db.transaction(
+      "masterBarang",
+      "readwrite"
+    );
+
+    const store = transaksi.objectStore("masterBarang");
+    const request = store.delete(Number(id));
+
+    request.onsuccess = () => {
+      resolve();
+    };
+
+    request.onerror = () => {
+      reject(request.error);
+    };
+
+  });
+}
+
+
+// ===================================
+// SIMPAN DAN TAMPILKAN MASTER BARANG
+// ===================================
+
+const masterMerek = document.getElementById("masterMerek");
+const masterUkuran = document.getElementById("masterUkuran");
+const masterModal = document.getElementById("masterModal");
+const daftarMasterBarang = document.getElementById("daftarMasterBarang");
+
+masterMerek.addEventListener("input", function() {
+  this.value = formatTeks(this.value);
+});
+
+masterModal.addEventListener("input", function() {
+  this.value = formatRupiah(this.value);
+});
+
+// TAMPILKAN DAFTAR MASTER BARANG
+async function tampilkanMasterBarang() {
+
+  try {
+
+    const daftar = await ambilSemuaMasterBarang();
+
+    daftarMasterBarang.innerHTML = "";
+
+    if (daftar.length === 0) {
+
+      daftarMasterBarang.innerHTML = `
+        <div class="item-master">
+          <div class="nama">Belum ada produk</div>
+          <div class="detail">
+            Produk yang disimpan akan muncul di sini.
+          </div>
+        </div>
+      `;
+
+      return;
+    }
+
+    daftar.forEach(item => {
+
+      const elemen = document.createElement("div");
+      elemen.className = "item-master";
+      
+      const itemBox = document.createElement("div");
+      itemBox.className = "item-box";
+
+      const nama = document.createElement("div");
+      nama.className = "nama";
+      nama.textContent = item.merek;
+
+      const detail = document.createElement("div");
+      detail.className = "detail";
+      detail.textContent =
+        `${item.ukuran} • Modal/kg: Rp ${item.modal ? Number(item.modal).toLocaleString("id-ID") : "0"}`;
+
+      const aksi = document.createElement("div");
+      aksi.className = "aksi";
+
+      const tombolEdit = document.createElement("button");
+      tombolEdit.type = "button";
+      tombolEdit.innerHTML = `<i class="fa-solid fa-pen"></i>`;
+      tombolEdit.dataset.aksi = "edit";
+      tombolEdit.dataset.id = item.id;
+
+      const tombolHapus = document.createElement("button");
+      tombolHapus.type = "button";
+      tombolHapus.innerHTML = `<i class="fa-solid fa-trash-can"></i>`;
+      tombolHapus.dataset.aksi = "hapus";
+      tombolHapus.dataset.id = item.id;
+
+      aksi.append(tombolEdit, tombolHapus);
+      
+      itemBox.append(nama, detail);
+
+      elemen.append(itemBox, aksi);
+
+      daftarMasterBarang.appendChild(elemen);
+
+    });
+
+  } catch (error) {
+
+    console.error("Gagal menampilkan Master Barang:", error);
+    alert("Gagal mengambil daftar produk.");
+
+  }
+
+}
+
+let idMasterSedangDiedit = null;
+
+// TOMBOL SIMPAN PRODUK
+document.getElementById("simpanMaster").addEventListener("click", async () => {
+
+  const merek = masterMerek.value.trim();
+  const ukuran = masterUkuran.value;
+  const modal = masterModal.value.trim().replace(/\./g, "").replace(/,/g, "");
+
+  if (!merek || !ukuran || !modal) {
+    alert("Lengkapi nama produk, ukuran, dan harga modal.");
+    return;
+  }
+
+  if (!Number.isFinite(Number(modal)) || Number(modal) <= 0) {
+    alert("Harga modal tidak valid.");
+    return;
+  }
+
+  try {
+
+    const data = {
+      merek,
+      ukuran,
+      modal: Number(modal)
+    };
+
+    if (idMasterSedangDiedit !== null) {
+      data.id = idMasterSedangDiedit;
+    }
+
+    await simpanMasterBarang(data);
+
+    idMasterSedangDiedit = null;
+
+    masterMerek.value = "";
+    masterUkuran.value = "";
+    masterModal.value = "";
+
+    document.getElementById("simpanMaster").innerHTML =
+      '<i class="fa-solid fa-plus"></i> Simpan Produk';
+
+    await tampilkanMasterBarang();
+
+    alert("Produk berhasil disimpan.");
+
+  } catch (error) {
+
+    console.error("Gagal menyimpan Master Barang:", error);
+    alert("Produk gagal disimpan.");
+
+  }
+
+});
+
+// ===================================
+// EDIT DAN HAPUS MASTER BARANG
+// ===================================
+daftarMasterBarang.addEventListener("click", async (event) => {
+
+  const tombol = event.target.closest("button[data-aksi]");
+
+  if (!tombol) return;
+
+  const id = Number(tombol.dataset.id);
+  const aksi = tombol.dataset.aksi;
+
+  try {
+
+    const daftar = await ambilSemuaMasterBarang();
+    const item = daftar.find(data => data.id === id);
+
+    if (!item) return;
+
+    // EDIT PRODUK
+    if (aksi === "edit") {
+
+      idMasterSedangDiedit = item.id;
+
+      masterMerek.value = item.merek;
+      masterUkuran.value = item.ukuran;
+      masterModal.value = item.modal ? formatStok(item.modal) : "0";
+
+      document.getElementById("simpanMaster").innerHTML =
+        '<i class="fa-solid fa-save"></i> Perbarui Produk';
+
+      masterMerek.focus();
+
+      return;
+    }
+
+    // HAPUS PRODUK
+    if (aksi === "hapus") {
+
+      if (!confirm(`Hapus produk "${item.merek}"?`)) {
+        return;
+      }
+
+      await hapusMasterBarang(id);
+
+      if (idMasterSedangDiedit === id) {
+
+        idMasterSedangDiedit = null;
+
+        masterMerek.value = "";
+        masterUkuran.value = "";
+        masterModal.value = "";
+
+        document.getElementById("simpanMaster").innerHTML =
+          '<i class="fa-solid fa-plus"></i> Simpan Produk';
+      }
+
+      await tampilkanMasterBarang();
+
+      alert("Produk berhasil dihapus.");
+
+    }
+
+  } catch (error) {
+
+    console.error("Gagal mengelola Master Barang:", error);
+    alert("Terjadi kesalahan.");
+
+  }
+
+});
+
+
+
+
 const tabelRincian = document.querySelector("#tabelRincian");
 const menuHitung = document.querySelector('[data-menu="hitung"]');
 const menuLihatBackup = document.querySelector('[data-menu="lihatBackup"]');
@@ -107,7 +427,7 @@ const menuBackup = document.querySelector('[data-menu="backup"]');
 const menuKirimLaporan = document.querySelector('[data-menu="kirimLaporan"]');
 const menuBantuan = document.querySelector('[data-menu="bantuan"]');
 const menuDukungan = document.querySelector('[data-menu="dukungan"]');
-const menuPengaturan = document.querySelector('[data-menu="pengaturan"]');
+//const menuPengaturan = document.querySelector('[data-menu="pengaturan"]');
 const menuPanduan = document.querySelector('[data-menu="panduan"]');
 const menuDokumentasi = document.querySelector('[data-menu="dokumentasi"]');
 const menuTentang = document.querySelector('[data-menu="tentang"]');
@@ -116,16 +436,6 @@ const menuBagikan = document.querySelector('[data-menu="bagikan"]');
 const menuLaporkan = document.querySelector('[data-menu="laporkan"]');
 const dukunganRincian = document.querySelector("#dukunganRincian");
 const starting = document.querySelector("#starting");
-
-menuPengaturan.addEventListener("click", () => {
-  dropdownMenu.classList.remove("show");
-  
-  alertCustom({
-    judul: "Pengaturan Belum Aktif",
-    pesan: "Pengaturan belum aktif untuk sementara masih dalam pengembangan.",
-    tombolLanjut: "Tutup"
-  });
-});
 
 // tampilkan produk
 let produkTerbaruId = null;
@@ -331,7 +641,7 @@ async function bukaModalHapus(id) {
     const konfirmasi = await alertCustom({
       judul: "Hapus Produk",
       pesan: "Yakin ingin hapus produk ini?",
-      tipe: "danger",
+      tipe: "hapus",
       jumlahTombol: 2,
       tombolBatal: "Batal",
       tombolLanjut: "Ya, hapus"
@@ -430,6 +740,117 @@ merek.addEventListener("input", () => {
   merek.value = formatTeks(merek.value);
   merek.setSelectionRange(posisi, posisi);
 });
+
+ // ===================================
+ // AUTOCOMPLETE MASTER BARANG
+ // ===================================
+
+const saranMerek = document.getElementById("saranMerek");
+
+let hasilSaranMaster = [];
+
+// PENCARIAN PRODUK SAAT MENGETIK
+merek.addEventListener("input", async () => {
+
+  const kataKunci = merek.value.trim().toLowerCase();
+  const ukuranDipilih = ukuran.value;
+
+  saranMerek.innerHTML = "";
+  hasilSaranMaster = [];
+
+  if (!kataKunci || !ukuranDipilih) {
+    saranMerek.hidden = true;
+    return;
+  }
+
+  try {
+
+    const daftar = await ambilSemuaMasterBarang();
+
+    hasilSaranMaster = daftar.filter(item =>
+      item.ukuran === ukuranDipilih &&
+      item.merek.toLowerCase().includes(kataKunci)
+    );
+
+    if (hasilSaranMaster.length === 0) {
+
+      saranMerek.hidden = false;
+
+      const kosong = document.createElement("div");
+      kosong.className = "item-saran";
+      kosong.textContent = "Produk tidak ditemukan";
+
+      saranMerek.appendChild(kosong);
+      return;
+    }
+
+    hasilSaranMaster.forEach(item => {
+
+      const pilihan = document.createElement("div");
+      pilihan.className = "item-saran";
+      pilihan.dataset.id = item.id;
+
+      const nama = document.createElement("div");
+      nama.className = "nama-saran";
+      nama.textContent = item.merek;
+
+      const detail = document.createElement("div");
+      detail.className = "detail-saran";
+      detail.textContent =
+        "Modal/kg: Rp " +
+        (item.modal ? Number(item.modal).toLocaleString("id-ID") : "0");
+
+      pilihan.append(nama, detail);
+      saranMerek.appendChild(pilihan);
+
+    });
+
+    saranMerek.hidden = false;
+
+  } catch (error) {
+
+    console.error("Gagal mencari Master Barang:", error);
+
+  }
+
+});
+
+
+// PILIH SARAN PRODUK
+saranMerek.addEventListener("click", event => {
+
+  const pilihan = event.target.closest(".item-saran");
+
+  if (!pilihan || !pilihan.dataset.id) return;
+
+  const item = hasilSaranMaster.find(
+    data => String(data.id) === pilihan.dataset.id
+  );
+
+  if (!item) return;
+
+  merek.value = item.merek;
+  harga.value = item.modal ? formatStok(item.modal) : "0";
+
+  saranMerek.hidden = true;
+  saranMerek.innerHTML = "";
+
+  hasilSaranMaster = [];
+
+  banyak.focus();
+
+});
+
+
+// TUTUP SARAN JIKA KLIK DI LUAR AUTOCOMPLETE
+document.addEventListener("click", event => {
+
+  if (!event.target.closest(".autocomplete")) {
+    saranMerek.hidden = true;
+  }
+
+});
+
   
 harga.addEventListener("input", () => {
   harga.value = formatRupiah(harga.value);
@@ -471,6 +892,7 @@ btnOpen.addEventListener("click", () => {
 
 let setUkuran = "";
 let setKemasan = "";
+
 ukuran.addEventListener("change", () => {
   localStorage.removeItem("ukuranProduk");
   localStorage.removeItem("kemasanProduk");
@@ -778,7 +1200,7 @@ save.addEventListener("click", async () => {
     alertCustom({
       judul: "Proses Gagal",
       pesan: "Data produk gagal disimpan!",
-      tipe: "danger",
+      tipe: "error",
       tombolLanjut: "Coba lagi"
     });
   }
@@ -826,7 +1248,7 @@ function bukaModalRincian(jenis) {
 
   modalRincian.classList.add("show");
 
-  setTimeout(() => namaRincian.focus(), 300);
+  //setTimeout(() => namaRincian.focus(), 300);
 }
 
 namaRincian.addEventListener("input", () => {
@@ -1162,7 +1584,7 @@ async function hapusRincian(id) {
     const konfirmasi = await alertCustom({
       judul: "Konfirmasi Hapus",
       pesan: "Yakin ingin menghapus data rincian ini?",
-      tipe: "danger",
+      tipe: "hapus",
       jumlahTombol: 2,
       tombolBatal: "Tidak",
       tombolLanjut: "Ya, hapus"
@@ -1186,7 +1608,7 @@ async function hapusRincian(id) {
     alertCustom({
       judul: "Proses Gagal",
       pesan: "Data rinciam gagal dihapus!",
-      tipe: "danger",
+      tipe: "error",
       tombolLanjut: "Coba lagi"
     });
     
@@ -1510,7 +1932,7 @@ async function buatBackup() {
     alertCustom({
       judul: "Gagal Backup",
       pesan: "Proses backup data gagal dibuat!",
-      tipe: "danger",
+      tipe: "error",
       tombolLanjut: "Coba lagi"
     });
 
@@ -1607,7 +2029,7 @@ async function bagikanDataHitungan() {
     alertCustom({
       judul: "Gagal Dibagikan",
       pesan: "Data backup gagal dibagikan!",
-      tipe: "danger",
+      tipe: "error",
       tombolLanjut: "Coba lagi"
     });
 
@@ -1618,6 +2040,7 @@ async function bagikanDataHitungan() {
 menuHitung.addEventListener("click", () => {
   dropdownMenu.classList.remove("show");
   //modalHitungUlang.classList.add("show", "max-top");
+  konfirmasiHitungUlang();
 });
 
 menuBackup.addEventListener("click", async () => {
@@ -2302,13 +2725,13 @@ btnInstal.addEventListener("click", () => {
   
   if (!deferredPrompt) return;
   
-  modalInstal.classList.add("show", "max-top");
+  modalInstal.classList.add("show");//, "max-top");
   
 });
 
 batalInstal.addEventListener("click", () => {
   
-  modalInstal.classList.remove("show", "max-top");
+  modalInstal.classList.remove("show");//, "max-top");
   
 });
 
@@ -2316,7 +2739,7 @@ lanjutInstal.addEventListener("click", async () => {
   
   if (!deferredPrompt) return;
   
-  modalInstal.classList.remove("show", "max-top");
+  modalInstal.classList.remove("show");//, "max-top");
   
   deferredPrompt.prompt();
   
@@ -2445,7 +2868,7 @@ function tampilkanModalMasalah() {
   const kirim = modal.querySelector("#kirimPesanMasalah");
 
   // Fokus otomatis ke input judul
-  judul.focus();
+  //judul.focus();
 
   // Tutup modal
   tutup.addEventListener("click", () => {
@@ -2824,7 +3247,7 @@ function tampilkanIsiPanduan(judul, isi) {
   modal.id = "modalIsiPanduan";
   modal.className = "modal show";
   
-  modal.style.zIndex = "1001";
+  modal.style.zIndex = "99999";
   
   modal.innerHTML = `
     <div class="box">
@@ -3389,6 +3812,10 @@ const tipeAlertCustom = {
     ikon: "fa-circle-exclamation"
   },
   
+  delete: {
+    ikon: "fa-trash-can"
+  },
+  
   question: {
     ikon: "fa-circle-question"
   }
@@ -3426,6 +3853,10 @@ function alertCustom({
     // Normalisasi tipe
     if (tipe === "error") {
       tipe = "danger";
+    }
+    
+    if (tipe === "hapus") {
+      tipe = "delete";
     }
     
     if (!tipeAlertCustom[tipe]) {
@@ -3551,3 +3982,56 @@ document.addEventListener("keydown", e => {
   }
   
 });
+
+
+// ===================================
+// MODAL MASTER BARANG
+// ===================================
+
+const modalMasterBarang = document.getElementById("modalMasterBarang");
+
+async function bukaModalMasterBarang() {
+  dropdownMenu.classList.remove("show");
+  modalMasterBarang.classList.add("show");
+  
+  await tampilkanMasterBarang();
+}
+
+function tutupModalMasterBarang() {
+  modalMasterBarang.classList.remove("show");
+}
+
+document.getElementById("tutupMaster").addEventListener("click", () => {
+  tutupModalMasterBarang();
+});
+
+
+// ===================================
+// SUBMENU PENGATURAN
+// ===================================
+
+const btnPengaturan = document.getElementById("btnPengaturan");
+const submenuPengaturan = document.getElementById("submenuPengaturan");
+
+btnPengaturan.addEventListener("click", () => {
+  submenuPengaturan.classList.toggle("aktif");
+
+  btnPengaturan.parentElement.classList.toggle("aktif");
+});
+
+
+// ===================================
+// MENU TAMBAH PRODUK
+// ===================================
+
+document.querySelector('[data-menu="tambahProduk"]')
+  .addEventListener("click", () => {
+
+    // Tutup dropdown dan submenu
+    submenuPengaturan.classList.remove("aktif");
+    btnPengaturan.parentElement.classList.remove("aktif");
+
+    // Buka modal Master Barang
+    bukaModalMasterBarang();
+
+  });
