@@ -1,4 +1,4 @@
-const CACHE_NAME = "hitung-barang-v1.0.28";
+const CACHE_NAME = "hitung-barang-v1.0.50";
 const CACHE_BACKUP = "hb-toko-backup";
 
 const FILES_TO_CACHE = [
@@ -35,9 +35,11 @@ self.addEventListener("install", event => {
     })
   );
 
-  self.skipWaiting();
+  // Tidak menggunakan skipWaiting otomatis.
+  // Menunggu persetujuan pengguna.
 
 });
+
 
 // ===================================
 // ACTIVATE
@@ -46,23 +48,54 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
 
   event.waitUntil(
-    caches.keys().then(keys => {
 
-      return Promise.all(
+    (async () => {
+
+      const keys = await caches.keys();
+
+      await Promise.all(
         keys
           .filter(key =>
-            key !== CACHE_NAME &&
-            key !== CACHE_BACKUP
+            key.startsWith("hitung-barang-") &&
+            key !== CACHE_NAME
           )
           .map(key => caches.delete(key))
       );
 
-    })
+      await self.clients.claim();
+
+    })()
+
   );
 
-  self.clients.claim();
+});
+
+
+// ===================================
+// PESAN DARI HALAMAN APLIKASI
+// ===================================
+
+self.addEventListener("message", event => {
+
+  // Mengirim versi aplikasi
+  if (event.data?.type === "GET_VERSION") {
+
+    event.ports[0]?.postMessage({
+      type: "VERSI_APP",
+      versi: CACHE_NAME.replace("hitung-barang-v", "")
+    });
+
+  }
+
+  // Aktivasi hanya setelah pengguna menyetujui
+  if (event.data?.type === "AKTIFKAN_UPDATE") {
+
+    self.skipWaiting();
+
+  }
 
 });
+
 
 // ===================================
 // FETCH
@@ -72,7 +105,6 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(event.request.url);
 
-  // Hanya menangani file dari website aplikasi ini
   if (url.origin !== self.location.origin) return;
 
   // ===================================
@@ -91,7 +123,6 @@ self.addEventListener("fetch", event => {
 
           const formData = await event.request.formData();
 
-          // Ambil file yang dikirim
           const file = formData.getAll("file").find(item =>
             item instanceof File && item.name
           );
@@ -100,14 +131,12 @@ self.addEventListener("fetch", event => {
             throw new Error("File tidak ditemukan!");
           }
 
-          // Periksa ekstensi file
           const namaFile = file.name.toLowerCase();
 
           if (!/\.(txt|json|bin)$/i.test(namaFile)) {
             throw new Error("Format file tidak didukung!");
           }
 
-          // Simpan file sementara
           const cache = await caches.open(CACHE_BACKUP);
 
           const alamatFile = new URL(
@@ -125,7 +154,6 @@ self.addEventListener("fetch", event => {
             })
           );
 
-          // Buka halaman HB Toko
           const alamatHalaman = new URL(
             "./index.html?backupMasuk=1",
             self.registration.scope
@@ -171,21 +199,31 @@ self.addEventListener("fetch", event => {
 
   event.respondWith(
 
-    caches.match(event.request).then(cachedResponse => {
-
+    (async () => {
+      
+      const cache = await caches.open(CACHE_NAME);
+      
+      const cachedResponse = await cache.match(event.request);
+      
       if (cachedResponse) {
         return cachedResponse;
       }
-
-      return fetch(event.request).catch(() => {
-
+      
+      try {
+        
+        return await fetch(event.request);
+        
+      } catch (error) {
+        
         if (event.request.mode === "navigate") {
-          return caches.match("./index.html");
+          return cache.match("./index.html");
         }
-
-      });
-
-    })
+        
+        throw error;
+        
+      }
+      
+    })()
 
   );
 

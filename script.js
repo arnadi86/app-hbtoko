@@ -300,7 +300,13 @@ async function tampilkanMasterBarang() {
   } catch (error) {
 
     console.error("Gagal menampilkan Master Barang:", error);
-    alert("Gagal mengambil daftar produk.");
+    
+    alertCustom({
+      judul: "Proses Gagal",
+      pesan: "Gagal mengambil data daftar produk.",
+      tipe: "error",
+      tombolLanjut: "Coba Lagi"
+    });
 
   }
 
@@ -315,13 +321,43 @@ document.getElementById("simpanMaster").addEventListener("click", async () => {
   const ukuran = masterUkuran.value;
   const modal = masterModal.value.trim().replace(/\./g, "").replace(/,/g, "");
 
-  if (!merek || !ukuran || !modal) {
-    alert("Lengkapi nama produk, ukuran, dan harga modal.");
+  if (!merek) {
+    await alertCustom({
+      judul: "Merek Kosong",
+      pesan: "Kolom merek tidak boleh kosong!",
+      tipe: "warning"
+    });
+    masterMerek.focus();
+    return;
+  }
+  
+  if (!ukuran) {
+    await alertCustom({
+      judul: "Ukuran Kosong",
+      pesan: "Pilihan ukuran tidak boleh kosong!",
+      tipe: "warning"
+    });
+    masterUkuran.focus();
+    return;
+  }
+  
+  if (!modal) {
+    await alertCustom({
+      judul: "Modal Kosong",
+      pesan: "Kolom modal tidak boleh kosong!",
+      tipe: "warning"
+    });
+    masterModal.focus();
     return;
   }
 
   if (!Number.isFinite(Number(modal)) || Number(modal) <= 0) {
-    alert("Harga modal tidak valid.");
+    await alertCustom({
+      judul: "Modal Tidak Valid",
+      pesan: "Harga modal tidak valid.",
+      tipe: "warning"
+    });
+    masterModal.focus();
     return;
   }
 
@@ -342,7 +378,6 @@ document.getElementById("simpanMaster").addEventListener("click", async () => {
     idMasterSedangDiedit = null;
 
     masterMerek.value = "";
-    masterUkuran.value = "";
     masterModal.value = "";
 
     document.getElementById("simpanMaster").innerHTML =
@@ -350,12 +385,22 @@ document.getElementById("simpanMaster").addEventListener("click", async () => {
 
     await tampilkanMasterBarang();
 
-    alert("Produk berhasil disimpan.");
+    alertCustom({
+      judul: "Berhasil",
+      pesan: "Data produk berhasil disimpan.",
+      tipe: "success",
+      tombolLanjut: "Oke",
+    });
 
   } catch (error) {
 
     console.error("Gagal menyimpan Master Barang:", error);
-    alert("Produk gagal disimpan.");
+    alertCustom({
+      judul: "Proses Gagal",
+      pesan: "Data produk gagal disimpan.",
+      tipe: "error",
+      tombolLanjut: "Coba Lagi"
+    });
 
   }
 
@@ -400,9 +445,15 @@ daftarMasterBarang.addEventListener("click", async (event) => {
     // HAPUS PRODUK
     if (aksi === "hapus") {
 
-      if (!confirm(`Hapus produk "${item.merek}"?`)) {
-        return;
-      }
+      const konfirmasi = await alertCustom({
+        judul: "Konfirmasi Hapus",
+        pesan:  `Hapus produk "${item.merek}"?`,
+        tipe: "hapus",
+        jumlahTombol: 2,
+        tombolLanjut: "Ya, Hapus" 
+      });
+      
+      if (!konfirmasi) return;
 
       await hapusMasterBarang(id);
 
@@ -420,20 +471,29 @@ daftarMasterBarang.addEventListener("click", async (event) => {
 
       await tampilkanMasterBarang();
 
-      alert("Produk berhasil dihapus.");
+      alertCustom({
+        judul: "Berhasil",
+        pesan: "Data produk berhasil dihapus.",
+        tipe: "success",
+        tombolLanjut: "Oke"
+      });
 
     }
 
   } catch (error) {
 
     console.error("Gagal mengelola Master Barang:", error);
-    alert("Terjadi kesalahan.");
+    
+    alertCustom({
+      judul: "Terjadi Kesalahan",
+      pesan: "Terjadi kesalahan tidak terduga saat proses.",
+      tipe: "error",
+      tombolLanjut: "Coba Lagi"
+    });
 
   }
 
 });
-
-
 
 
 const tabelRincian = document.querySelector("#tabelRincian");
@@ -634,7 +694,7 @@ async function editProduk(id) {
     alertCustom({
       judul: "Tidak Ditemukan",
       pesan: "Produk tidak ditemukan! Silakan coba lagi atau refresh halaman.",
-      tombolLanjut: "Coba lagi"
+      tombolLanjut: "Coba Lagi"
     });
     return;
   }
@@ -660,7 +720,7 @@ async function bukaModalHapus(id) {
       tipe: "hapus",
       jumlahTombol: 2,
       tombolBatal: "Batal",
-      tombolLanjut: "Ya, hapus"
+      tombolLanjut: "Ya, Hapus"
     });
     
     if (!konfirmasi) return;
@@ -684,7 +744,7 @@ async function bukaModalHapus(id) {
       judul: "Gagal",
       pesan: "Produk yang dipilih gagal dihapus!",
       tipe: "warning",
-      tombolLanjut: "Coba lagi"
+      tombolLanjut: "Coba Lagi"
     });
   }
 }
@@ -897,7 +957,7 @@ btnOpen.addEventListener("click", () => {
   let kemasanProduk = localStorage.getItem("kemasanProduk");
 
   if (ukuranProduk || !kemasanProduk) {
-    kemasan.value = kemasanProduk;
+    kemasan.value = formatRupiah(kemasanProduk);
     ukuran.value = ukuranProduk ? ukuranProduk : "0";
   } else {
     kemasan.value = formatStok(3000);
@@ -1217,7 +1277,7 @@ save.addEventListener("click", async () => {
       judul: "Proses Gagal",
       pesan: "Data produk gagal disimpan!",
       tipe: "error",
-      tombolLanjut: "Coba lagi"
+      tombolLanjut: "Coba Lagi"
     });
   }
 
@@ -1588,7 +1648,7 @@ document.querySelector("#simpanRincian")
       alertCustom({
         judul: "Proses Gagal",
         Pesan: "Data rincian gagal disimpan!",
-        tombolLanjut: "Coba lagi"
+        tombolLanjut: "Coba Lagi"
       });
     }
 });
@@ -1603,7 +1663,7 @@ async function hapusRincian(id) {
       tipe: "hapus",
       jumlahTombol: 2,
       tombolBatal: "Tidak",
-      tombolLanjut: "Ya, hapus"
+      tombolLanjut: "Ya, Hapus"
     });
     
     if (!konfirmasi) return;
@@ -1625,7 +1685,7 @@ async function hapusRincian(id) {
       judul: "Proses Gagal",
       pesan: "Data rinciam gagal dihapus!",
       tipe: "error",
-      tombolLanjut: "Coba lagi"
+      tombolLanjut: "Coba Lagi"
     });
     
   }
@@ -1731,7 +1791,7 @@ document.querySelector("#btnBackupData").addEventListener("click", () => {
 async function konfirmasiHitungUlang() {
   const  oke = await alertCustom({
     judul: "Konfirmasi Hitung Ulang",
-    pesan: "Tindakan ini akan menghapus seluruh data saat ini untuk memulai hitung ulang dari awal!",
+    pesan: "Tindakan ini akan menghapus seluruh data hitungan saat ini tanpa menyimpannya dan mulai hitung ulang dari awal!",
     tipe: "warning",
     jumlahTombol: 2,
     tombolLanjut: "Hitung Ulang"
@@ -1939,7 +1999,7 @@ async function buatBackup() {
       judul: "Berhasil",
       pesan: "Proses backup data berhasil dibuat!",
       tipe: "success",
-      tombolLanjut: "Tutup"
+      tombolLanjut: "Oke"
     });
 
   } catch (error) {
@@ -1949,7 +2009,7 @@ async function buatBackup() {
       judul: "Gagal Backup",
       pesan: "Proses backup data gagal dibuat!",
       tipe: "error",
-      tombolLanjut: "Coba lagi"
+      tombolLanjut: "Coba Lagi"
     });
 
   }
@@ -2046,7 +2106,7 @@ async function bagikanDataHitungan() {
       judul: "Gagal Dibagikan",
       pesan: "Data backup gagal dibagikan!",
       tipe: "error",
-      tombolLanjut: "Coba lagi"
+      tombolLanjut: "Coba Lagi"
     });
 
   }
@@ -2671,52 +2731,6 @@ window.addEventListener("load", () => {
     });
   }, 500);
 });
-
-// Mendeteksi apakah aplikasi dibuka melalui Acode
-const modePengembangan =
-  location.hostname === "localhost" ||
-  location.hostname === "127.0.0.1";
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-
-    try {
-
-      if (modePengembangan) {
-
-        // Matikan Service Worker saat pengembangan
-        const registrasi =
-          await navigator.serviceWorker.getRegistration();
-
-        if (registrasi) {
-          await registrasi.unregister();
-        }
-
-        // Hapus cache khusus HB Toko
-        const daftarCache = await caches.keys();
-
-        await Promise.all(
-          daftarCache
-            .filter(nama => nama.startsWith("hitung-barang-"))
-            .map(nama => caches.delete(nama))
-        );
-
-        console.log("Mode pengembangan: Cache dinonaktifkan.");
-
-        return;
-      }
-
-      // Service Worker tetap aktif di GitHub Pages
-      await navigator.serviceWorker.register("./sw.js");
-
-      console.log("Service Worker berhasil didaftarkan!");
-
-    } catch (error) {
-      console.error("Pengaturan Service Worker gagal:", error);
-    }
-
-  });
-}
 
 // bagian instalasi aplikasi
 const btnInstal = document.querySelector("#btnInstal");
@@ -3364,6 +3378,7 @@ function tampilkanPanduan() {
 menuTentang.addEventListener("click", () => {
   dropdownMenu.classList.remove("show");
   tampilkanTentang();
+  tampilkanVersiApp();
 });
 
 function tampilkanTentang() {
@@ -3378,15 +3393,14 @@ function tampilkanTentang() {
     <div class="box">
 
       <div class="row">
-        <h3>Tentang HB Toko</h3>
+        <h3>Aplikasi Hitung Barang</h3>
       </div>
 
       <div class="row auto-y">
 
-        <div class="center">
-          <h2>HB Toko</h2>
-          <p>Aplikasi Hitung Barang</p>
-          <small>Versi 1.0.0</small>
+        <div class="center text-center">
+          <h2>HBToko</h2>
+          <small id="versiApp">Versi 1.0.0</small>
         </div>
 
         <hr>
@@ -4074,4 +4088,246 @@ if (window.visualViewport) {
   
   sesuaikanTinggiModal();
   
+}
+
+// MENAMPILKAN VERSI APLIKASI DIBAGIAN MODAL TENTANG APLIKASI
+async function tampilkanVersiApp() {
+
+  const versiApp = document.getElementById("versiApp");
+
+  if (!versiApp) return;
+
+  versiApp.textContent = "Memeriksa versi...";
+
+  try {
+
+    const registrasi =
+      await navigator.serviceWorker.getRegistration();
+
+    const worker = registrasi?.active;
+
+    if (!worker) {
+      versiApp.textContent = "Versi tidak tersedia";
+      return;
+    }
+
+    const channel = new MessageChannel();
+
+    const timeout = setTimeout(() => {
+
+      versiApp.textContent = "Versi tidak tersedia";
+      channel.port1.close();
+
+    }, 3000);
+
+    channel.port1.onmessage = function(event) {
+
+      clearTimeout(timeout);
+
+      const versi = event.data?.versi;
+
+      versiApp.textContent = versi
+        ? "Versi " + versi
+        : "Versi tidak tersedia";
+
+      channel.port1.close();
+
+    };
+
+    worker.postMessage(
+      { type: "GET_VERSION" },
+      [channel.port2]
+    );
+
+  } catch (error) {
+
+    console.error("Gagal mengambil versi:", error);
+
+    versiApp.textContent = "Versi tidak tersedia";
+
+  }
+
+}
+
+
+// ===================================
+// SERVICE WORKER DAN PEMBARUAN APLIKASI
+// ===================================
+
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", async () => {
+
+    try {
+
+      // ===================================
+      // REGISTRASI SERVICE WORKER
+      // ===================================
+
+      const registrasi =
+        await navigator.serviceWorker.register("./sw.js");
+
+      console.log("Service Worker berhasil didaftarkan!");
+      
+      // ===================================
+      // MENGAMBIL VERSI TERBARU
+      // ===================================
+      
+      async function ambilVersiTerbaru(worker) {
+      
+        if (!worker) return "";
+      
+        return new Promise(resolve => {
+      
+          const channel = new MessageChannel();
+      
+          channel.port1.onmessage = event => {
+      
+            channel.port1.close();
+      
+            resolve(event.data.versi || "");
+      
+          };
+      
+          worker.postMessage(
+            { type: "GET_VERSION" },
+            [channel.port2]
+          );
+      
+        });
+      
+      }
+
+      // ===================================
+      // KONFIRMASI PEMBARUAN
+      // ===================================
+
+      let konfirmasiSedangTampil = false;
+      let updateDisetujui = false;
+
+      async function periksaPembaruan(worker) {
+
+        if (!worker || konfirmasiSedangTampil) return;
+
+        konfirmasiSedangTampil = true;
+
+        try {
+
+          const versiTerbaru = await ambilVersiTerbaru(registrasi.waiting);
+          
+          const setuju = await alertCustom({
+            judul: "Pembaruan Tersedia",
+            pesan: `Versi terbaru HBToko <strong>v${versiTerbaru}</strong> sudah tersedia. Perbarui aplikasi sekarang untuk mendapatkan fitur dan perbaikan terbaru?`,
+            jumlahTombol: 2,
+            tombolBatal: "Nanti Saja",
+            tombolLanjut: "Perbarui"
+          });
+
+          if (setuju) {
+            
+            updateDisetujui = true;
+
+            worker.postMessage({
+              type: "AKTIFKAN_UPDATE"
+            });
+
+            console.log("Mengaktifkan pembaruan...");
+
+          } else {
+
+            console.log("Pembaruan ditunda.");
+
+          }
+
+        } catch (error) {
+
+          console.error("Konfirmasi pembaruan gagal:", error);
+
+        } finally {
+
+          konfirmasiSedangTampil = false;
+
+        }
+
+      }
+
+
+      // ===================================
+      // MEMERIKSA UPDATE YANG SUDAH MENUNGGU
+      // ===================================
+
+      if (registrasi.waiting && navigator.serviceWorker.controller) {
+
+        periksaPembaruan(registrasi.waiting);
+
+      }
+
+
+      // ===================================
+      // MENDETEKSI SERVICE WORKER BARU
+      // ===================================
+
+      registrasi.addEventListener("updatefound", () => {
+
+        const workerBaru = registrasi.installing;
+
+        if (!workerBaru) return;
+
+        workerBaru.addEventListener("statechange", () => {
+
+          if (
+            workerBaru.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+
+            periksaPembaruan(workerBaru);
+
+          }
+
+        });
+
+      });
+
+
+      // ===================================
+      // MEMUAT ULANG SETELAH UPDATE AKTIF
+      // ===================================
+
+      let sudahReload = false;
+      
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+          
+          if (!updateDisetujui || sudahReload) return;
+          
+          sudahReload = true;
+          
+          window.location.reload();
+          
+        }
+      );
+
+      // ===================================
+      // PEMERIKSAAN UPDATE
+      // ===================================
+
+      registrasi.update();
+
+      // Periksa ulang secara berkala saat aplikasi terbuka
+      setInterval(() => {
+        registrasi.update();
+      }, 60 * 60 * 1000);
+
+    } catch (error) {
+
+      console.error(
+        "Pengaturan Service Worker gagal:",
+        error
+      );
+
+    }
+
+  });
+
 }
