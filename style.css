@@ -1511,6 +1511,16 @@ p:last-of-type {
   color: var(--biru);
 }
 
+.modal-master .daftar-master .kosong {
+  flex: 1;
+}
+
+.modal-master .daftar-master .kosong div {
+  text-align: center;
+  color: var(--abu);
+  font-size: 14px;
+  line-height: 20px;
+}
 .modal-master .daftar-master {
   display: flex;
   flex-direction: column;

@@ -216,6 +216,20 @@ masterModal.addEventListener("input", function() {
   this.value = formatRupiah(this.value);
 });
 
+// ===================================
+// UKURAN TERAKHIR MASTER BARANG
+// ===================================
+
+masterUkuran.value =
+  localStorage.getItem("masterUkuranTerakhir") || "";
+
+masterUkuran.addEventListener("change", () => {
+  localStorage.setItem(
+    "masterUkuranTerakhir",
+    masterUkuran.value
+  );
+});
+
 // TAMPILKAN DAFTAR MASTER BARANG
 async function tampilkanMasterBarang() {
 
@@ -229,9 +243,11 @@ async function tampilkanMasterBarang() {
 
       daftarMasterBarang.innerHTML = `
         <div class="item-master">
-          <div class="nama">Belum ada produk</div>
-          <div class="detail">
-            Produk yang disimpan akan muncul di sini.
+          <div class="kosong">
+            <div class="nama">Belum ada produk</div>
+            <div class="detail">
+              Produk yang disimpan akan muncul di sini.
+            </div>
           </div>
         </div>
       `;
