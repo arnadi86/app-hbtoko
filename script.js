@@ -4051,3 +4051,27 @@ document.querySelector('[data-menu="tambahProduk"]')
     bukaModalMasterBarang();
 
   });
+
+// ===================================
+// PENYESUAIAN MODAL SAAT KEYBOARD AKTIF
+// ===================================
+
+if (window.visualViewport) {
+  
+  function sesuaikanTinggiModal() {
+    
+    document.documentElement.style.setProperty(
+      "--tinggi-viewport",
+      window.visualViewport.height + "px"
+    );
+    
+  }
+  
+  window.visualViewport.addEventListener(
+    "resize",
+    sesuaikanTinggiModal
+  );
+  
+  sesuaikanTinggiModal();
+  
+}

@@ -1,4 +1,4 @@
-const CACHE_NAME = "hitung-barang-v1.0.27";
+const CACHE_NAME = "hitung-barang-v1.0.28";
 const CACHE_BACKUP = "hb-toko-backup";
 
 const FILES_TO_CACHE = [

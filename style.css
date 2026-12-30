@@ -821,6 +821,8 @@ p:last-of-type {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s ease;
+  
+  height: var(--tinggi-viewport, 100dvh);
 }
 
 .modal.show {
@@ -828,11 +830,12 @@ p:last-of-type {
   visibility: visible;
 }
 
-.box {
+.modal .box {
   width: 100%;
   max-width: 500px;
   min-height: 0;
-  max-height: calc(100dvh - 10px);
+  max-height: calc(100% - 10px);
+  overscroll-behavior: contain;
   overflow-y: auto;
   background: #f1f5f9;
   border-radius: 22px 22px 0 0;
