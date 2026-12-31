@@ -1,11 +1,11 @@
-const CACHE_NAME = "hitung-barang-v1.0.53";
+const CACHE_NAME = "hitung-barang-v1.0.54";
 const CACHE_BACKUP = "hb-toko-backup";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./style.css",
-  "./script.js",//s
+  "./script.js",
   "./pengumuman.js",
   "./manifest.json",
   "./og-hbtoko.png",
