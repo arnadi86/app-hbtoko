@@ -5,7 +5,7 @@ const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./style.css",
-  "./script.js",
+  "./script.js",//s
   "./pengumuman.js",
   "./manifest.json",
   "./og-hbtoko.png",

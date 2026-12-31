@@ -31,7 +31,7 @@ const daftarPengumuman = [
     id: 4,
     judul: "Pembaruan Aplikasi",
     tanggal: "2026-12-31",
-    isi: "Ada pembaruan besar dan penambahan beberapa fitur pengting, penyempurnaan dan validasi.",
+    isi: "Ada pembaruan besar dan penambahan beberapa fitur penting, penyempurnaan dan validasi.",
     penting: false 
   }
 ];
