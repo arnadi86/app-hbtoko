@@ -242,13 +242,13 @@ async function tampilkanMasterBarang() {
     if (daftar.length === 0) {
 
       daftarMasterBarang.innerHTML = `
-        <div class="item-master">
-          <div class="kosong">
+        <div class="item-master kosong">
+         <!-- <div class="kosong">-->
             <div class="nama">Belum ada produk</div>
             <div class="detail">
               Produk yang disimpan akan muncul di sini.
             </div>
-          </div>
+          <!--</div>-->
         </div>
       `;
 

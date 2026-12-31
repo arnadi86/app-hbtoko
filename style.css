@@ -1561,23 +1561,28 @@ p:last-of-type {
   color: var(--biru);
 }
 
-.modal-master .daftar-master .kosong {
-  flex: 1;
-}
-
-.modal-master .daftar-master .kosong div {
-  text-align: center;
-  color: var(--abu);
-  font-size: 14px;
-  line-height: 20px;
-}
 .modal-master .daftar-master {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 0;
+  min-height: calc(35dvh + 6px);
   max-height: calc(35dvh + 6px);
   overflow-y: auto;
+  background: white;
+}
+
+.daftar-master .item-master.kosong {
+  display: block;
+  padding-top: 25%;
+  border: 0;
+  border-radius: 0;
+}
+
+.daftar-master .item-master.kosong div {
+  text-align: center;
+  color: var(--abu);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .modal-master .item-master {
