@@ -699,7 +699,11 @@ async function editProduk(id) {
     return;
   }
 
-  modalProduk.classList.add("show");
+  modalProduk.classList.add("show", "full");
+  
+  setTimeout(() => {
+    harga.focus();
+  }, 350);
 
   idProdukEdit = id;
 
@@ -948,7 +952,7 @@ merek.addEventListener("keydown", function(event) {
 });
 
 btnOpen.addEventListener("click", () => {
-  modalProduk.classList.add("show");
+  modalProduk.classList.add("show", "full");
   setTimeout(() => {
     merek.focus();
   }, 350);
@@ -1284,7 +1288,7 @@ save.addEventListener("click", async () => {
 });
 
 function closeModal() {
-  modalProduk.classList.remove("show");
+  modalProduk.classList.remove("show", "full");
 };
 
 function clearModal() {
