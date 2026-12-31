@@ -701,9 +701,7 @@ async function editProduk(id) {
 
   modalProduk.classList.add("show", "full");
   
-  setTimeout(() => {
-    harga.focus();
-  }, 350);
+  setTimeout(() => harga.focus(), 350);
 
   idProdukEdit = id;
 
@@ -953,9 +951,8 @@ merek.addEventListener("keydown", function(event) {
 
 btnOpen.addEventListener("click", () => {
   modalProduk.classList.add("show", "full");
-  setTimeout(() => {
-    merek.focus();
-  }, 350);
+  
+  setTimeout(() => merek.focus(), 350);
 
   let ukuranProduk = localStorage.getItem("ukuranProduk");
   let kemasanProduk = localStorage.getItem("kemasanProduk");
@@ -1328,7 +1325,8 @@ function bukaModalRincian(jenis) {
 
   modalRincian.classList.add("show");
 
-  //setTimeout(() => namaRincian.focus(), 300);
+  setTimeout(() => namaRincian.focus(), 350);
+  
 }
 
 namaRincian.addEventListener("input", () => {
@@ -1567,6 +1565,8 @@ async function editRincian(id) {
 
   idRincianEdit = data.id;
   jenisRincianAktif = data.jenis;
+  
+  setTimeout(() => namaRincian.focus(), 350);
 
   namaRincian.value = data.nama;
 
@@ -2605,6 +2605,10 @@ menuDukungan.addEventListener("click", () => {
 });
 
 document.querySelector("#dukunganRincian button").addEventListener("click", () => {
+  menuDukungan.click();
+});
+
+document.querySelector("#kirimDukungan").addEventListener("click", () => {
   menuDukungan.click();
 });
 

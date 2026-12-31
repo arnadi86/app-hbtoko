@@ -990,6 +990,32 @@ p:last-of-type {
   background: var(--biru);
 }
 
+.box .dukungan-utama {
+  background: var(--putih);
+  padding: 15px 20px;
+  border-radius: 20px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.box .dukungan-utama h4 {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.box .dukungan-utama p {
+  margin-bottom: 8px;
+  color: var(--abu-gelap);
+  font-size: 13px;
+  text-align: justify;
+}
+
+.box .dukungan-utama button {
+  padding: 2px 6px;
+  color: var(--biru);
+  font-size: 14px;
+  background: transparent;
+}
+
 
 /* ===================================
    HALAMAN BACKUP
