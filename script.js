@@ -4028,6 +4028,19 @@ document.addEventListener("keydown", e => {
 
 const modalMasterBarang = document.getElementById("modalMasterBarang");
 
+document.getElementById("bukaModalProduk").addEventListener("click", (e) => {
+  e.preventDefault();
+  setTimeout(() => bukaModalMasterBarang(), 350);
+});
+
+document.getElementById("bukaKalkulatorVMP").addEventListener("click", () => {
+  setTimeout(() => modalKalkulator.classList.add("aktif"), 350);
+});
+
+document.getElementById("bukaKalkulator").addEventListener("click", () => {
+  setTimeout(() => modalKalkulator.classList.add("aktif"), 350);
+});
+
 async function bukaModalMasterBarang() {
   dropdownMenu.classList.remove("show");
   modalMasterBarang.classList.add("show");

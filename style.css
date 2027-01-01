@@ -18,11 +18,12 @@
 
   /* VARIASI WARNA */
   --biru-gelap: #0873b2;
-  --biru-trans: #1688c975;
+  --biru-trans: #1688c985;
   --biru-muda: #e8f4fc;
   --merah-muda: #fef2f2;
   --hijau-muda: #ecfdf5;
   --orange-muda: #fffbeb;
+  --orange-trans: #f59e0b95;
 
   /* WARNA PENDUKUNG */
   --abu: #8493a0;
@@ -166,6 +167,23 @@ p:last-of-type {
 .btn-add:active {
   background: var(--biru-gelap);
   transform: scale(0.92);
+}
+
+.buka-modal-produk {
+  background: var(--abu-muda);
+  color: var(--abu-gelap);
+  font-size: 13px;
+  background: var(--putih);
+  border-radius: 20px;
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+.buka-modal-produk a {
+  font-size: 12px;
+  color: var(--biru-gelap);
+  text-decoration: none;
 }
 
 
@@ -454,7 +472,7 @@ p:last-of-type {
   position: sticky;
   top: 0;
   left: 0;
-  height: 30px;
+  height: 36px;
   background: var(--hitam);
   z-index: 100;
   display: flex;
@@ -482,16 +500,16 @@ p:last-of-type {
 .tables thead th {
   padding: 7px 4px;
   border-bottom: 1px solid var(--border);
-  background: var(--biru-trans);
-  color: var(--text);
+  background: var(--biru);
+  color: var(--putih);
   font-size: 14px;
 }
 
 .tables tbody {
   padding: 6px 4px;
   text-align: center;
-  font-size: 12px;
-  white-space: nowrap;
+  font-size: 12px;/*
+  white-space: nowrap;*/
   font-weight: 650;
   border-bottom: 1px solid var(--border);
 }
@@ -530,7 +548,7 @@ p:last-of-type {
 
 .tables thead th:nth-child(1),
 .tables thead th:last-of-type {
-  background: var(--biru-trans);
+  background: var(--biru);
 }
 
 .tables tbody tr td:nth-child(1),
@@ -559,7 +577,7 @@ p:last-of-type {
 =================================== */
 
 .tables .footer {
-  background: var(--biru-trans);
+  background: var(--orange-trans);
   border: 0;
   padding: 6px 4px;
   font-weight: 750;
@@ -909,6 +927,7 @@ p:last-of-type {
 .box label {
   color: var(--hitam);
   font-weight: 500;
+  font-size: 14px;
 }
 
 .box h3 {
@@ -995,17 +1014,17 @@ p:last-of-type {
   padding: 15px 20px;
   border-radius: 20px;
   text-align: center;
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 .box .dukungan-utama h4 {
   margin-bottom: 10px;
-  font-size: 15px;
+  font-size: 14px;
 }
 .box .dukungan-utama p {
   margin-bottom: 8px;
   color: var(--abu-gelap);
-  font-size: 13px;
+  font-size: 12px;
   text-align: justify;
 }
 
@@ -1145,7 +1164,7 @@ p:last-of-type {
 .modal-kalkulator {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 99999;
   background: rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: flex-end;
@@ -1541,6 +1560,10 @@ p:last-of-type {
    MODAL MASTER BARANG
 =================================== */
 
+.modal-master {
+  min-height: calc(100% - 10px);
+}
+
 .modal-master .form-master {
   background: var(--putih);
   padding: 14px;
@@ -1556,26 +1579,37 @@ p:last-of-type {
   margin-bottom: 0;
 }
 
-.modal-master .form-master h4 {
-  margin: 0 0 14px;
-  color: var(--biru);
-}
-
 .modal-master .daftar-master {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: calc(35dvh + 6px);
-  max-height: calc(35dvh + 6px);
+  min-height: 40dvh;
+  max-height: 40dvh;
   overflow-y: auto;
-  background: white;
+}
+ .row.judul-modal-produk,
+ .row.judul-daftar-produk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row.judul-modal-produk button,
+.row.judul-daftar-produk button {
+  width: 30px;
+  height: 30px;
+  max-width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--putih);
+  color: var(--abu);
 }
 
 .daftar-master .item-master.kosong {
   display: block;
-  padding-top: 25%;
+  padding: 35% 0;
   border: 0;
-  border-radius: 0;
 }
 
 .daftar-master .item-master.kosong div {
